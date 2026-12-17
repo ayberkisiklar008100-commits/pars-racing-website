@@ -443,146 +443,145 @@
 
   <script>
     const EVENTS = {
-      design: {
-        category: "Statik Etap",
-        code: "01 / DESIGN",
-        title: "Engineering Design",
-        desc: "Tasarım kararları, analizler ve teknik çözümler jüri karşısında savunulur.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <rect x="65" y="35" width="390" height="120" fill="none" stroke="#dedad2" stroke-width="1.5" />
-            <line x1="65" y1="95" x2="455" y2="95" stroke="#dedad2" stroke-dasharray="4 4" />
-            <circle cx="170" cy="95" r="34" fill="none" stroke="#141517" stroke-width="1.8" />
-            <circle cx="350" cy="95" r="34" fill="none" stroke="#141517" stroke-width="1.8" />
-            <line x1="170" y1="95" x2="350" y2="95" stroke="#141517" stroke-width="2.5" />
-            <circle cx="260" cy="62" r="6" fill="#141517">
-              <animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite" />
-            </circle>
-          </svg>
-        `
-      },
-      cost: {
-        category: "Statik Etap",
-        code: "02 / COST",
-        title: "Cost & Manufacturing",
-        desc: "Parça maliyetleri, üretim süreçleri ve montaj süreleri doğrulukla hesaplanır.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <line x1="90" y1="145" x2="430" y2="145" stroke="#141517" stroke-width="1.5" />
-            <rect x="125" y="95" width="44" height="50" fill="#141517">
-              <animate attributeName="height" values="20;50;35;50" dur="2.6s" repeatCount="indefinite" />
-              <animate attributeName="y" values="125;95;110;95" dur="2.6s" repeatCount="indefinite" />
-            </rect>
-            <rect x="235" y="65" width="44" height="80" fill="#141517" opacity="0.72">
-              <animate attributeName="height" values="45;80;60;80" dur="2.6s" repeatCount="indefinite" />
-              <animate attributeName="y" values="100;65;85;65" dur="2.6s" repeatCount="indefinite" />
-            </rect>
-            <rect x="345" y="45" width="44" height="100" fill="#141517" opacity="0.45">
-              <animate attributeName="height" values="60;100;75;100" dur="2.6s" repeatCount="indefinite" />
-              <animate attributeName="y" values="85;45;70;45" dur="2.6s" repeatCount="indefinite" />
-            </rect>
-          </svg>
-        `
-      },
-      business: {
-        category: "Statik Etap",
-        code: "03 / BUSINESS",
-        title: "Business Plan Presentation",
-        desc: "Projenin iş modeli, pazar potansiyeli ve yatırım değeri sunulur.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <polyline points="90,135 180,105 260,115 350,65 430,45" fill="none" stroke="#141517" stroke-width="2.5" />
-            <circle cx="430" cy="45" r="6" fill="#141517">
-              <animate attributeName="r" values="5;9;5" dur="1.8s" repeatCount="indefinite" />
-            </circle>
-            <line x1="90" y1="145" x2="430" y2="145" stroke="#dedad2" stroke-width="1.5" />
-          </svg>
-        `
-      },
-      acceleration: {
-        category: "Dinamik Etap",
-        code: "04 / ACCEL",
-        title: "Acceleration",
-        desc: "Düz çizgide hızlanma ve aktarma verimliliği ölçülür.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <line x1="55" y1="95" x2="465" y2="95" class="track-base" />
-            <line x1="55" y1="95" x2="465" y2="95" class="track-line" />
-            <rect x="-12" y="-6" width="24" height="12" rx="3" fill="#141517">
-              <animateTransform attributeName="transform" type="translate" from="65 95" to="450 95" dur="1.3s" repeatCount="indefinite" />
-            </rect>
-          </svg>
-        `
-      },
-      skidpad: {
-        category: "Dinamik Etap",
-        code: "05 / SKIDPAD",
-        title: "Skidpad",
-        desc: "Sekiz parkurunda yanal ivme ve viraj dengesi test edilir.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <circle cx="195" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
-            <circle cx="325" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
-            <path id="skidPath" d="M 260 95 C 235 49, 149 49, 149 95 C 149 141, 235 141, 260 95 C 285 49, 371 49, 371 95 C 371 141, 285 141, 260 95" fill="none" stroke="#141517" stroke-width="1.8" stroke-dasharray="5 5" />
-            <circle r="6" fill="#141517">
-              <animateMotion dur="3.4s" repeatCount="indefinite">
-                <mpath href="#skidPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-        `
-      },
-      autocross: {
-        category: "Dinamik Etap",
-        code: "06 / AUTOCROSS",
-        title: "Autocross",
-        desc: "Teknik parkurda zamana karşı tek tur performansı ölçülür.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <path id="autoPath" d="M 80 125 Q 150 35 220 115 T 350 75 Q 410 45 440 120" fill="none" stroke="#141517" stroke-width="2.5" stroke-dasharray="6 5" />
-            <circle r="6" fill="#141517">
-              <animateMotion dur="2.6s" repeatCount="indefinite">
-                <mpath href="#autoPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-        `
-      },
-      endurance: {
-        category: "Dinamik Etap",
-        code: "07 / ENDURANCE",
-        title: "Endurance",
-        desc: "Uzun sürüşte dayanıklılık ve sistem sürekliliği sınanır.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <rect id="endurPath" x="105" y="45" width="310" height="100" rx="50" fill="none" stroke="#141517" stroke-width="2.5" stroke-dasharray="8 6" />
-            <circle r="6" fill="#141517">
-              <animateMotion dur="3.6s" repeatCount="indefinite">
-                <mpath href="#endurPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-        `
-      },
-      efficiency: {
-        category: "Dinamik Etap",
-        code: "08 / EFFICIENCY",
-        title: "Efficiency",
-        desc: "Enerji/yakıt tüketimi ile pist performansı arasındaki denge ölçülür.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <rect x="105" y="45" width="310" height="100" rx="50" fill="none" stroke="#dedad2" stroke-width="10" />
-            <path id="effPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#141517" stroke-width="2" />
-            <circle r="6" fill="#141517">
-              <animateMotion dur="4s" repeatCount="indefinite">
-                <mpath href="#effPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-        `
-      }
-    };
-
+  design: {
+    category: "Statik Etap",
+    code: "01 / DESIGN",
+    title: "Engineering Design",
+    desc: "Tasarım kararları, analizler ve teknik çözümler jüri karşısında savunulur.",
+    svg: `
+      <svg viewBox="0 0 520 190">
+        <rect x="65" y="35" width="390" height="120" fill="none" stroke="#dedad2" stroke-width="1.5" />
+        <line x1="65" y1="95" x2="455" y2="95" stroke="#dedad2" stroke-dasharray="4 4" />
+        <circle cx="170" cy="95" r="34" fill="none" stroke="#141517" stroke-width="1.8" />
+        <circle cx="350" cy="95" r="34" fill="none" stroke="#141517" stroke-width="1.8" />
+        <line x1="170" y1="95" x2="350" y2="95" stroke="#141517" stroke-width="2.5" />
+        <circle cx="260" cy="62" r="6" fill="#141517">
+          <animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+    `
+  },
+  cost: {
+    category: "Statik Etap",
+    code: "02 / COST",
+    title: "Cost & Manufacturing",
+    desc: "Parça maliyetleri, üretim süreçleri ve montaj süreleri doğrulukla hesaplanır.",
+    svg: `
+      <svg viewBox="0 0 520 190">
+        <line x1="90" y1="145" x2="430" y2="145" stroke="#141517" stroke-width="1.5" />
+        <rect x="125" y="95" width="44" height="50" fill="#141517">
+          <animate attributeName="height" values="20;50;35;50" dur="2.6s" repeatCount="indefinite" />
+          <animate attributeName="y" values="125;95;110;95" dur="2.6s" repeatCount="indefinite" />
+        </rect>
+        <rect x="235" y="65" width="44" height="80" fill="#141517" opacity="0.72">
+          <animate attributeName="height" values="45;80;60;80" dur="2.6s" repeatCount="indefinite" />
+          <animate attributeName="y" values="100;65;85;65" dur="2.6s" repeatCount="indefinite" />
+        </rect>
+        <rect x="345" y="45" width="44" height="100" fill="#141517" opacity="0.45">
+          <animate attributeName="height" values="60;100;75;100" dur="2.6s" repeatCount="indefinite" />
+          <animate attributeName="y" values="85;45;70;45" dur="2.6s" repeatCount="indefinite" />
+        </rect>
+      </svg>
+    `
+  },
+  business: {
+    category: "Statik Etap",
+    code: "03 / BUSINESS",
+    title: "Business Plan Presentation",
+    desc: "Projenin iş modeli, pazar potansiyeli ve yatırım değeri sunulur.",
+    svg: `
+      <svg viewBox="0 0 520 190">
+        <polyline points="90,135 180,105 260,115 350,65 430,45" fill="none" stroke="#141517" stroke-width="2.5" />
+        <circle cx="430" cy="45" r="6" fill="#141517">
+          <animate attributeName="r" values="5;9;5" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+        <line x1="90" y1="145" x2="430" y2="145" stroke="#dedad2" stroke-width="1.5" />
+      </svg>
+    `
+  },
+  acceleration: {
+    category: "Dinamik Etap",
+    code: "04 / ACCEL",
+    title: "Acceleration",
+    desc: "Düz çizgide hızlanma ve aktarma verimliliği ölçülür.",
+    svg: `
+      <svg viewBox="0 0 520 190">
+        <line x1="55" y1="95" x2="465" y2="95" class="track-base" />
+        <line x1="55" y1="95" x2="465" y2="95" class="track-line" />
+        <rect x="-12" y="-6" width="24" height="12" rx="3" fill="#141517">
+          <animateTransform attributeName="transform" type="translate" from="65 95" to="450 95" dur="1.3s" repeatCount="indefinite" />
+        </rect>
+      </svg>
+    `
+  },
+  skidpad: {
+    category: "Dinamik Etap",
+    code: "05 / SKIDPAD",
+    title: "Skidpad",
+    desc: "Sekiz parkurunda yanal ivme ve viraj dengesi test edilir.",
+    svg: `
+      <svg viewBox="0 0 520 190">
+        <circle cx="195" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
+        <circle cx="325" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
+        <path id="skidPath" d="M 241 95 A 46 46 0 1 0 195 141 C 235 141, 285 49, 325 49 A 46 46 0 1 1 325 141 C 285 141, 235 49, 195 49 A 46 46 0 0 0 149 95" fill="none" stroke="#141517" stroke-width="1.8" stroke-dasharray="5 5" />
+        <circle r="6" fill="#141517">
+          <animateMotion dur="3.6s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#skidPath" />
+          </animateMotion>
+        </circle>
+      </svg>
+    `
+  },
+  autocross: {
+    category: "Dinamik Etap",
+    code: "06 / AUTOCROSS",
+    title: "Autocross",
+    desc: "Teknik parkurda zamana karşı tek tur performansı ölçülür.",
+    svg: `
+      <svg viewBox="0 0 520 190">
+        <path id="autoPath" d="M 80 125 Q 150 35 220 115 T 350 75 Q 410 45 440 120" fill="none" stroke="#141517" stroke-width="2.5" stroke-dasharray="6 5" />
+        <circle r="6" fill="#141517">
+          <animateMotion dur="2.6s" repeatCount="indefinite">
+            <mpath href="#autoPath" />
+          </animateMotion>
+        </circle>
+      </svg>
+    `
+  },
+  endurance: {
+    category: "Dinamik Etap",
+    code: "07 / ENDURANCE",
+    title: "Endurance",
+    desc: "Uzun sürüşte dayanıklılık ve sistem sürekliliği sınanır.",
+    svg: `
+      <svg viewBox="0 0 520 190">
+        <path id="endurPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#141517" stroke-width="2.5" stroke-dasharray="8 6" />
+        <circle r="6" fill="#141517">
+          <animateMotion dur="3.6s" repeatCount="indefinite">
+            <mpath href="#endurPath" />
+          </animateMotion>
+        </circle>
+      </svg>
+    `
+  },
+  efficiency: {
+    category: "Dinamik Etap",
+    code: "08 / EFFICIENCY",
+    title: "Efficiency",
+    desc: "Enerji/yakıt tüketimi ile pist performansı arasındaki denge ölçülür.",
+    svg: `
+      <svg viewBox="0 0 520 190">
+        <path d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#dedad2" stroke-width="10" />
+        <path id="effPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#141517" stroke-width="2" />
+        <circle r="6" fill="#141517">
+          <animateMotion dur="4s" repeatCount="indefinite">
+            <mpath href="#effPath" />
+          </animateMotion>
+        </circle>
+      </svg>
+    `
+  }
+};
     const items = document.querySelectorAll(".event-item");
     const stageCategory = document.getElementById("stageCategory");
     const stageCode = document.getElementById("stageCode");
