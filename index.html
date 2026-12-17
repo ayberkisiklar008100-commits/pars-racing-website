@@ -30,6 +30,7 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
+      padding-bottom: 42px;
       background: var(--milk);
       color: var(--ink);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -55,8 +56,8 @@
     /* REVEAL ANIMATIONS */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .reveal.is-visible {
       opacity: 1;
@@ -158,12 +159,19 @@
       margin: 6px 0;
     }
 
-    /* BOTTOM PIXEL FORMULA CAR TRACK */
-    .bottom-pixel-rail {
-      width: 100%;
-      background: var(--milk-deep);
+    /* FIXED BOTTOM PIXEL FORMULA CAR BAR */
+    .fixed-pixel-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      height: 34px;
+      background: rgba(251, 249, 245, 0.95);
+      backdrop-filter: blur(8px);
       border-top: 1px solid var(--line);
-      padding: 10px 0;
+      display: flex;
+      align-items: center;
     }
     .pixel-track-bar {
       position: relative;
@@ -188,8 +196,8 @@
       width: 0%;
       transform: translateY(-50%);
       background: var(--gold);
-      box-shadow: 0 0 8px rgba(197, 160, 89, 0.5);
-      transition: width 0.06s linear;
+      box-shadow: 0 0 8px rgba(197, 160, 89, 0.55);
+      transition: width 0.05s linear;
     }
     .pixel-car-runner {
       position: absolute;
@@ -197,12 +205,12 @@
       left: 0%;
       transform: translate(-50%, -50%);
       pointer-events: none;
-      transition: left 0.06s linear;
+      transition: left 0.05s linear;
       z-index: 2;
     }
     .pixel-car-svg {
       display: block;
-      width: 34px;
+      width: 36px;
       height: 16px;
       image-rendering: pixelated;
     }
@@ -332,6 +340,27 @@
     }
     .link-underline:hover { transform: translateX(4px); opacity: 0.75; }
 
+    /* HOME VISUAL + TEXT + MORE BUTTON BLOCKS */
+    .home-feature-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .home-side-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--charcoal-soft) url("teammember.jpeg") center/cover;
+    }
+    .home-side-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 8px;
+    }
+
     /* GRIDS */
     .two-col {
       display: grid;
@@ -400,7 +429,7 @@
       margin: 0;
     }
 
-    /* TEAM MEMBERS IN ABOUT */
+    /* TEAM MEMBERS IN ABOUT (4-COLUMN PORTRAIT CARDS LIKE REFERENCE) */
     .team-section {
       padding: 96px 0;
       background: var(--milk-deep);
@@ -411,19 +440,10 @@
       grid-template-columns: 1.05fr 0.95fr;
       gap: 7vw;
       align-items: end;
-      margin-bottom: 44px;
-    }
-    .team-photo-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 280px;
-      background: var(--charcoal-soft) url("teammember.jpeg") center/cover;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
       margin-bottom: 52px;
     }
     .unit-group {
-      margin-bottom: 48px;
+      margin-bottom: 56px;
     }
     .unit-group:last-child { margin-bottom: 0; }
     .unit-group-head {
@@ -432,7 +452,7 @@
       align-items: baseline;
       padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
     .unit-group-title {
       font-family: "Cormorant Garamond", serif;
@@ -445,8 +465,8 @@
     }
     .unit-group-title::before {
       content: "";
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--gold);
       display: inline-block;
@@ -460,43 +480,36 @@
     }
     .members-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px 22px;
     }
     .member-card {
-      background: var(--milk);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
     }
     .member-card:hover {
       transform: translateY(-3px);
-      border-color: var(--gold);
-      box-shadow: 0 10px 24px rgba(20, 21, 23, 0.04);
     }
-    .member-avatar-slot {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--milk-deep);
+    .member-photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--line);
-      display: grid;
-      place-items: center;
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gold);
-      letter-spacing: 0.08em;
-      margin-bottom: 14px;
+      background: var(--milk) url("teammember.jpeg") center top/cover;
+      margin-bottom: 12px;
+      transition: border-color 0.25s ease;
+    }
+    .member-card:hover .member-photo-box {
+      border-color: var(--gold);
     }
     .member-name {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 22px;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
       font-weight: 600;
       color: var(--charcoal);
-      line-height: 1.2;
-      min-height: 26px;
+      line-height: 1.35;
+      min-height: 19px;
     }
     .member-name:empty::before {
       content: "İsim Eklenecek";
@@ -505,11 +518,11 @@
       font-weight: 400;
     }
     .member-role {
-      margin-top: 6px;
-      font-size: 11.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 400;
       color: var(--muted);
+      line-height: 1.45;
     }
 
     /* FORMULA STUDENT ETAPLAR */
@@ -786,7 +799,7 @@
       border-radius: var(--radius);
       padding: 32px 30px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(20, 21, 23, 0.08);
+      box-shadow: 0 18px 40px rgba(20, 21, 35, 0.08);
     }
     .gold-whisper {
       font-family: "Cormorant Garamond", serif;
@@ -905,6 +918,7 @@
     @media (max-width: 1020px) {
       .members-grid { grid-template-columns: repeat(2, 1fr); }
       .sponsor-cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .home-feature-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 920px) {
       .fs-grid {
@@ -986,7 +1000,25 @@
           <div class="reveal reveal-delay-1">
             <p class="lead" data-tr="Formula Student, dünya genelinde üniversite öğrencilerinin kurallara uygun açık tekerlekli bir yarış aracını sıfırdan tasarladığı, simüle ettiği ve ürettiği uluslararası bir mühendislik organizasyonudur." data-en="Formula Student is an international engineering competition where university students design, simulate, and manufacture a regulation-compliant single-seater race car from scratch.">Formula Student, dünya genelinde üniversite öğrencilerinin kurallara uygun açık tekerlekli bir yarış aracını sıfırdan tasarladığı, simüle ettiği ve ürettiği uluslararası bir mühendislik organizasyonudur.</p>
             <p class="lead" data-tr="Yarışmalarda yalnızca pistteki dinamik performans değil; mühendislik tasarımı, maliyet ve iş planı sunumları da değerlendirilir. 2026'da yola çıkan takımımız bu çok yönlü mühendislik kültürünü Sakarya'da inşa etmeyi hedefler." data-en="Teams are judged not only on dynamic track events, but also on engineering design, cost, and business presentations. Founded in 2026, our team builds this holistic engineering culture at Sakarya.">Yarışmalarda yalnızca pistteki dinamik performans değil; mühendislik tasarımı, maliyet ve iş planı sunumları da değerlendirilir. 2026'da yola çıkan takımımız bu çok yönlü mühendislik kültürünü Sakarya'da inşa etmeyi hedefler.</p>
-            <button class="link-underline" onclick="openPage('about')" data-tr="Hakkımızda ve Etapları İncele" data-en="Explore About & Events">Hakkımızda ve Etapları İncele</button>
+            <div class="home-side-actions">
+              <button class="link-underline" onclick="openPage('about')" data-tr="Daha Fazla · Hakkımızda" data-en="More · About Us">Daha Fazla · Hakkımızda</button>
+              <button class="link-underline" onclick="openPage('join')" data-tr="Daha Fazla · Aramıza Katıl" data-en="More · Join Us">Daha Fazla · Aramıza Katıl</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap home-feature-grid">
+          <div class="home-side-photo reveal" role="img" aria-label="SAÜ Pars Racing ekip görseli"></div>
+          <div class="reveal reveal-delay-1">
+            <p class="eyebrow" data-tr="Takım & İş Birliği" data-en="Team & Partnerships">Takım & İş Birliği</p>
+            <h2 data-tr="Birimlere ayrılan kadro ve<br><em>2026</em> sponsorluk yolculuğu." data-en="Specialized units and<br><em>2026</em> partnerships.">Birimlere ayrılan kadro ve<br><em>2026</em> sponsorluk yolculuğu.</h2>
+            <p class="lead" style="margin-top:18px;" data-tr="Vehicle Dynamics, Aerodynamics, Chassis & Ergonomics, Powertrain ve Electronics & Data birimlerimizi veya sponsorluk fırsatlarımızı yakından inceleyin." data-en="Explore our Vehicle Dynamics, Aerodynamics, Chassis & Ergonomics, Powertrain, and Electronics & Data units or our partnership opportunities.">Vehicle Dynamics, Aerodynamics, Chassis & Ergonomics, Powertrain ve Electronics & Data birimlerimizi veya sponsorluk fırsatlarımızı yakından inceleyin.</p>
+            <div class="home-side-actions">
+              <button class="link-underline" onclick="openPage('about')" data-tr="Daha Fazla · Birimler & Kadro" data-en="More · Units & Team">Daha Fazla · Birimler & Kadro</button>
+              <button class="link-underline" onclick="openPage('sponsorship')" data-tr="Daha Fazla · Sponsorluk" data-en="More · Sponsorship">Daha Fazla · Sponsorluk</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1043,7 +1075,7 @@
         </div>
       </section>
 
-      <!-- TEAM MEMBERS (BİRİMLERE GÖRE AYRI KUTUCUKLAR + İSİM/ÜNVAN) -->
+      <!-- TEAM MEMBERS (4 SÜTUNLU KARTLAR + ALTTA İSİM & ÜNVAN) -->
       <section class="team-section" id="team-members">
         <div class="wrap">
           <div class="team-header-grid reveal">
@@ -1051,45 +1083,43 @@
               <p class="eyebrow" data-tr="Team Members · Kadro" data-en="Team Members · Lineup">Team Members · Kadro</p>
               <h2 data-tr="Disiplinlere ayrılan<br><em>takım</em> kadrosu." data-en="Structured across<br><em>engineering</em> units.">Disiplinlere ayrılan<br><em>takım</em> kadrosu.</h2>
             </div>
-            <p class="lead" style="margin:0;" data-tr="Ekibimiz 2026 kuruluş yapısıyla birimlere ayrılır; her birimde görev alan üyeler için ayrı kartlarda isim ve ünvan bilgileri yer alır." data-en="Organized across units from our 2026 foundation, each member has a dedicated card for name and title.">Ekibimiz 2026 kuruluş yapısıyla birimlere ayrılır; her birimde görev alan üyeler için ayrı kartlarda isim ve ünvan bilgileri yer alır.</p>
+            <p class="lead" style="margin:0;" data-tr="Ekibimiz 2026 kuruluş yapısıyla birimlere ayrılır; her üye için ayrı kutu ve altında isim ile ünvan yer alır." data-en="Organized across units from our 2026 foundation, each member has a card with name and title below.">Ekibimiz 2026 kuruluş yapısıyla birimlere ayrılır; her üye için ayrı kutu ve altında isim ile ünvan yer alır.</p>
           </div>
 
-          <div class="team-photo-box reveal reveal-delay-1" role="img" aria-label="SAÜ Pars Racing ekip üyeleri"></div>
-
-          <!-- VEHICLE DYNAMICS (6 KİŞİ KUTUCUĞU) -->
+          <!-- VEHICLE DYNAMICS (6 KİŞİ) -->
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Vehicle Dynamics</h3>
-              <span class="unit-group-count">06 ÜYE KUTUSU</span>
+              <span class="unit-group-count">06 ÜYE</span>
             </div>
             <div class="members-grid">
               <div class="member-card">
-                <div class="member-avatar-slot">VD-01</div>
+                <div class="member-photo-box" role="img" aria-label="Vehicle Dynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">VD-02</div>
+                <div class="member-photo-box" role="img" aria-label="Vehicle Dynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">VD-03</div>
+                <div class="member-photo-box" role="img" aria-label="Vehicle Dynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">VD-04</div>
+                <div class="member-photo-box" role="img" aria-label="Vehicle Dynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">VD-05</div>
+                <div class="member-photo-box" role="img" aria-label="Vehicle Dynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">VD-06</div>
+                <div class="member-photo-box" role="img" aria-label="Vehicle Dynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
               </div>
@@ -1100,26 +1130,26 @@
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Aerodynamics</h3>
-              <span class="unit-group-count">04 ÜYE KUTUSU</span>
+              <span class="unit-group-count">04 ÜYE</span>
             </div>
             <div class="members-grid">
               <div class="member-card">
-                <div class="member-avatar-slot">AE-01</div>
+                <div class="member-photo-box" role="img" aria-label="Aerodynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Aerodynamics" data-en="Title · Aerodynamics">Ünvan · Aerodynamics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">AE-02</div>
+                <div class="member-photo-box" role="img" aria-label="Aerodynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Aerodynamics" data-en="Title · Aerodynamics">Ünvan · Aerodynamics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">AE-03</div>
+                <div class="member-photo-box" role="img" aria-label="Aerodynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Aerodynamics" data-en="Title · Aerodynamics">Ünvan · Aerodynamics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">AE-04</div>
+                <div class="member-photo-box" role="img" aria-label="Aerodynamics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Aerodynamics" data-en="Title · Aerodynamics">Ünvan · Aerodynamics</div>
               </div>
@@ -1130,26 +1160,26 @@
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Chassis &amp; Ergonomics</h3>
-              <span class="unit-group-count">04 ÜYE KUTUSU</span>
+              <span class="unit-group-count">04 ÜYE</span>
             </div>
             <div class="members-grid">
               <div class="member-card">
-                <div class="member-avatar-slot">CH-01</div>
+                <div class="member-photo-box" role="img" aria-label="Chassis & Ergonomics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">CH-02</div>
+                <div class="member-photo-box" role="img" aria-label="Chassis & Ergonomics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">CH-03</div>
+                <div class="member-photo-box" role="img" aria-label="Chassis & Ergonomics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">CH-04</div>
+                <div class="member-photo-box" role="img" aria-label="Chassis & Ergonomics üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div>
               </div>
@@ -1160,26 +1190,26 @@
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Powertrain</h3>
-              <span class="unit-group-count">04 ÜYE KUTUSU</span>
+              <span class="unit-group-count">04 ÜYE</span>
             </div>
             <div class="members-grid">
               <div class="member-card">
-                <div class="member-avatar-slot">PT-01</div>
+                <div class="member-photo-box" role="img" aria-label="Powertrain üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Powertrain" data-en="Title · Powertrain">Ünvan · Powertrain</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">PT-02</div>
+                <div class="member-photo-box" role="img" aria-label="Powertrain üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Powertrain" data-en="Title · Powertrain">Ünvan · Powertrain</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">PT-03</div>
+                <div class="member-photo-box" role="img" aria-label="Powertrain üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Powertrain" data-en="Title · Powertrain">Ünvan · Powertrain</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">PT-04</div>
+                <div class="member-photo-box" role="img" aria-label="Powertrain üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Powertrain" data-en="Title · Powertrain">Ünvan · Powertrain</div>
               </div>
@@ -1190,21 +1220,26 @@
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Electronics &amp; Data</h3>
-              <span class="unit-group-count">03 ÜYE KUTUSU</span>
+              <span class="unit-group-count">04 ÜYE</span>
             </div>
             <div class="members-grid">
               <div class="member-card">
-                <div class="member-avatar-slot">EL-01</div>
+                <div class="member-photo-box" role="img" aria-label="Electronics & Data üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">EL-02</div>
+                <div class="member-photo-box" role="img" aria-label="Electronics & Data üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div>
               </div>
               <div class="member-card">
-                <div class="member-avatar-slot">EL-03</div>
+                <div class="member-photo-box" role="img" aria-label="Electronics & Data üyesi"></div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div>
+              </div>
+              <div class="member-card">
+                <div class="member-photo-box" role="img" aria-label="Electronics & Data üyesi"></div>
                 <div class="member-name"></div>
                 <div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div>
               </div>
@@ -1421,8 +1456,20 @@
     </div>
   </main>
 
-  <!-- ALT TARAFTA KAYDIRMA İLE İLERLEYEN PİKSEL FORMULA STUDENT ARACI -->
-  <div class="bottom-pixel-rail" aria-hidden="true">
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-meta">SAÜ Pars Racing · Kuruluş 2026 · Sakarya</div>
+      <a class="footer-mail" href="mailto:pars@parsracing.org">pars@parsracing.org</a>
+      <div class="socials">
+        <a href="https://www.instagram.com/pars.racing/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" id="linkedinBtn" data-tr="LinkedIn (Yakında)" data-en="LinkedIn (Soon)">LinkedIn (Yakında)</button>
+      </div>
+      <div class="footer-meta">© <span id="year"></span> Pars Racing</div>
+    </div>
+  </footer>
+
+  <!-- EKRANLA BİRLİKTE AŞAĞI GELEN SABİT ALT PİKSEL FORMULA STUDENT ARACI -->
+  <div class="fixed-pixel-bar" aria-hidden="true">
     <div class="wrap">
       <div class="pixel-track-bar">
         <div class="pixel-track-base"></div>
@@ -1444,18 +1491,6 @@
       </div>
     </div>
   </div>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <div class="footer-meta">SAÜ Pars Racing · Kuruluş 2026 · Sakarya</div>
-      <a class="footer-mail" href="mailto:pars@parsracing.org">pars@parsracing.org</a>
-      <div class="socials">
-        <a href="https://www.instagram.com/pars.racing/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <button type="button" id="linkedinBtn" data-tr="LinkedIn (Yakında)" data-en="LinkedIn (Soon)">LinkedIn (Yakında)</button>
-      </div>
-      <div class="footer-meta">© <span id="year"></span> Pars Racing</div>
-    </div>
-  </footer>
 
   <script>
     const langButton = document.getElementById('lang');
@@ -1491,7 +1526,7 @@
       });
     }
 
-    // BOTTOM PIXEL FORMULA CAR SCROLL PROGRESS + GOLD TRAIL
+    // FIXED BOTTOM PIXEL FORMULA CAR SCROLL PROGRESS + GOLD TRAIL
     const pixelTrackGold = document.getElementById('pixelTrackGold');
     const pixelCarRunner = document.getElementById('pixelCarRunner');
 
