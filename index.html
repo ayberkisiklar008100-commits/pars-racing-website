@@ -19,6 +19,8 @@
       --muted: #666970;
       --muted-light: #b5b8be;
       --line: #dedad2;
+      --gold: #c5a059;
+      --gold-soft: rgba(197, 160, 89, 0.22);
       --max: 1320px;
     }
 
@@ -31,6 +33,7 @@
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 300;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     h1, h2, h3, .serif {
@@ -46,6 +49,20 @@
       width: min(calc(100% - 8vw), var(--max));
       margin: 0 auto;
     }
+
+    /* REVEAL ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
 
     /* HEADER */
     .site-header {
@@ -79,7 +96,10 @@
       height: 42px;
       object-fit: contain;
       border-radius: 6px;
+      transition: transform 0.35s ease;
     }
+    .brand:hover img { transform: scale(1.04); }
+
     .nav {
       display: flex;
       align-items: center;
@@ -90,6 +110,7 @@
       font-weight: 400;
     }
     .nav a, .nav button.nav-btn {
+      position: relative;
       background: none;
       border: 0;
       padding: 4px 0;
@@ -98,16 +119,17 @@
       text-transform: uppercase;
       letter-spacing: 0.16em;
       font-size: 11px;
-      transition: opacity 0.25s;
+      transition: opacity 0.25s, color 0.25s;
     }
-    .nav a:hover, .nav button.nav-btn:hover { opacity: 0.45; }
+    .nav a:hover, .nav button.nav-btn:hover { opacity: 0.55; }
     .nav .active-page {
-      border-bottom: 1px solid var(--charcoal);
+      color: var(--charcoal);
+      border-bottom: 1px solid var(--gold);
       padding-bottom: 5px;
     }
     .language {
       border: 0;
-      border-bottom: 1px solid var(--charcoal);
+      border-bottom: 1px solid var(--gold);
       background: none;
       color: var(--charcoal);
       font-size: 11px;
@@ -115,7 +137,10 @@
       text-transform: uppercase;
       cursor: pointer;
       padding: 4px 0;
+      transition: opacity 0.2s;
     }
+    .language:hover { opacity: 0.6; }
+
     .menu-button {
       display: none;
       border: 0;
@@ -133,9 +158,9 @@
 
     /* PAGE SYSTEM */
     .page-view { display: none; }
-    .page-view.active { display: block; animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+    .page-view.active { display: block; animation: pageFade 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -150,6 +175,16 @@
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-kicker::before,
+    .hero-kicker::after {
+      content: "";
+      width: 18px;
+      height: 1px;
+      background: var(--gold);
     }
     .hero h1 {
       font-size: clamp(48px, 8vw, 118px);
@@ -158,7 +193,14 @@
       margin-bottom: 24px;
       color: var(--charcoal);
     }
-    .hero h1 em { font-style: italic; }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--charcoal);
+      text-decoration: underline;
+      text-decoration-color: var(--gold);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 8px;
+    }
     .hero-sub {
       max-width: 560px;
       margin: 0 auto 44px;
@@ -170,8 +212,10 @@
       width: 100%;
       aspect-ratio: 21 / 9;
       min-height: 340px;
-      background: var(--charcoal-soft) url("formula.jpg") center/cover;
+      background: var(--charcoal-soft) url("hero-fs.jpg") center/cover;
       border: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
     }
 
     /* SECTIONS */
@@ -186,7 +230,7 @@
       color: var(--milk);
       padding: 96px 0;
     }
-    .charcoal-band .eyebrow { color: var(--muted-light); }
+    .charcoal-band .eyebrow { color: var(--gold); }
     .charcoal-band p { color: var(--muted-light); }
 
     .eyebrow {
@@ -195,7 +239,17 @@
       text-transform: uppercase;
       color: var(--muted);
       margin: 0 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
+    .eyebrow::before {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: var(--gold);
+    }
+
     h2 {
       font-size: clamp(36px, 4.8vw, 68px);
       line-height: 1.04;
@@ -216,15 +270,15 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       padding-bottom: 6px;
-      border-bottom: 1px solid currentColor;
+      border-bottom: 1px solid var(--gold);
       background: none;
       border-top: 0;
       border-left: 0;
       border-right: 0;
       cursor: pointer;
-      transition: opacity 0.25s;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
-    .link-underline:hover { opacity: 0.45; }
+    .link-underline:hover { transform: translateX(4px); opacity: 0.75; }
 
     /* GRIDS */
     .two-col {
@@ -237,7 +291,7 @@
       background: var(--charcoal-soft);
       color: var(--milk);
       padding: 40px 36px;
-      border: 1px solid rgba(251, 249, 245, 0.12);
+      border: 1px solid rgba(197, 160, 89, 0.28);
     }
     .fs-box h3 {
       font-size: 32px;
@@ -261,13 +315,19 @@
       grid-template-columns: 64px 1.1fr 1.3fr;
       gap: 24px;
       align-items: baseline;
-      padding: 26px 0;
+      padding: 26px 12px;
       border-bottom: 1px solid var(--line);
+      transition: background 0.25s ease, padding-left 0.25s ease;
+    }
+    .index-row:hover {
+      background: rgba(197, 160, 89, 0.06);
+      padding-left: 20px;
     }
     .index-num {
       font-size: 11px;
       letter-spacing: 0.14em;
-      color: var(--muted);
+      color: var(--gold);
+      font-weight: 500;
     }
     .index-title {
       font-family: "Cormorant Garamond", serif;
@@ -304,6 +364,15 @@
       color: var(--muted);
       margin: 0 0 18px;
       font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .fs-eyebrow::before {
+      content: "";
+      width: 14px;
+      height: 1px;
+      background: var(--gold);
     }
     .fs-left h2 {
       font-family: "Space Grotesk", sans-serif;
@@ -352,6 +421,7 @@
       padding: 4px 10px;
       background: var(--charcoal);
       color: var(--milk);
+      border-bottom: 2px solid var(--gold);
       font-size: 9.5px;
       letter-spacing: 0.16em;
     }
@@ -394,7 +464,7 @@
       color: var(--muted);
       font-weight: 600;
       padding: 14px 0 10px;
-      border-bottom: 1px solid var(--charcoal);
+      border-bottom: 1px solid var(--gold);
       margin-top: 28px;
     }
     .group-label:first-child { margin-top: 0; }
@@ -421,8 +491,8 @@
     .event-idx {
       font-size: 11px;
       letter-spacing: 0.14em;
-      color: var(--muted);
-      font-weight: 500;
+      color: var(--gold);
+      font-weight: 600;
     }
     .event-name {
       font-family: "Space Grotesk", sans-serif;
@@ -445,7 +515,7 @@
     }
     .event-item.active .event-sign {
       transform: rotate(45deg);
-      color: var(--charcoal);
+      color: var(--gold);
     }
     .event-panel {
       display: grid;
@@ -481,6 +551,40 @@
       animation: dashMove 2.2s linear infinite;
     }
 
+    /* SPONSOR LIST BOX */
+    .sponsors-board {
+      margin-top: 32px;
+      background: var(--milk-deep);
+      border: 1px solid var(--line);
+      border-left: 2px solid var(--gold);
+      padding: 28px 26px;
+    }
+    .sponsors-board-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .gold-whisper {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(21px, 2vw, 27px);
+      line-height: 1.45;
+      color: var(--charcoal);
+      margin: 0;
+    }
+    .gold-letters {
+      font-style: italic;
+      font-weight: 600;
+      color: #9e7b34;
+      border-bottom: 1px solid var(--gold-soft);
+    }
+
     /* FORM */
     form {
       display: grid;
@@ -507,10 +611,10 @@
       color: var(--charcoal);
       border-radius: 0;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.25s;
     }
     textarea { min-height: 96px; resize: vertical; }
-    input:focus, textarea:focus { border-bottom-color: var(--charcoal); }
+    input:focus, textarea:focus { border-bottom-color: var(--gold); }
     .btn-minimal {
       grid-column: 1 / -1;
       justify-self: start;
@@ -524,11 +628,12 @@
       text-transform: uppercase;
       cursor: pointer;
       border-radius: 0;
-      transition: background 0.25s, color 0.25s;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
     }
     .btn-minimal:hover {
       background: transparent;
       color: var(--charcoal);
+      border-color: var(--gold);
     }
 
     /* FOOTER */
@@ -549,7 +654,10 @@
       font-size: clamp(22px, 2.5vw, 32px);
       font-style: italic;
       color: var(--charcoal);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.25s;
     }
+    .footer-mail:hover { border-bottom-color: var(--gold); }
     .footer-meta {
       font-size: 10.5px;
       letter-spacing: 0.16em;
@@ -572,8 +680,9 @@
       letter-spacing: 0.18em;
       font-size: 10.5px;
       cursor: pointer;
+      transition: opacity 0.2s;
     }
-    .socials a:hover, .socials button:hover { opacity: 0.45; }
+    .socials a:hover, .socials button:hover { opacity: 0.55; }
 
     /* RESPONSIVE */
     @media (max-width: 920px) {
@@ -619,7 +728,7 @@
   <div class="site-header">
     <header class="wrap">
       <a class="brand" onclick="openPage('home')">
-        <img src="logo.jpg.jpg" alt="SAÜ Pars Racing Logosu">
+        <img src="logo.jpg" alt="SAÜ Pars Racing Logosu">
         <span>Pars Racing</span>
       </a>
       <button class="menu-button" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
@@ -639,22 +748,22 @@
     <div class="page-view active" id="page-home">
       <section class="hero">
         <div class="wrap">
-          <div class="hero-kicker" data-tr="Sakarya Üniversitesi · Kuruluş 2026 · Formula Student" data-en="Sakarya University · Founded 2026 · Formula Student">Sakarya Üniversitesi · Kuruluş 2026 · Formula Student</div>
-          <h1 data-tr="Engineered <em>from</em><br>Scratch." data-en="Engineered <em>from</em><br>Scratch.">Engineered <em>from</em><br>Scratch.</h1>
-          <p class="hero-sub" data-tr="2026 yılında Sakarya Üniversitesi bünyesinde kurulan SAÜ Pars Racing, kendi açık tekerlekli yarış aracını tasarlayıp üretmek için bir araya gelen Formula Student takımıdır." data-en="Founded in 2026 at Sakarya University, SAÜ Pars Racing is a Formula Student team bringing students together to design and build a single-seater race car.">2026 yılında Sakarya Üniversitesi bünyesinde kurulan SAÜ Pars Racing, kendi açık tekerlekli yarış aracını tasarlayıp üretmek için bir araya gelen Formula Student takımıdır.</p>
+          <div class="hero-kicker reveal" data-tr="Sakarya Üniversitesi · Kuruluş 2026 · Formula Student" data-en="Sakarya University · Founded 2026 · Formula Student">Sakarya Üniversitesi · Kuruluş 2026 · Formula Student</div>
+          <h1 class="reveal reveal-delay-1" data-tr="Engineered <em>from</em><br>Scratch." data-en="Engineered <em>from</em><br>Scratch.">Engineered <em>from</em><br>Scratch.</h1>
+          <p class="hero-sub reveal reveal-delay-2" data-tr="2026 yılında Sakarya Üniversitesi bünyesinde kurulan SAÜ Pars Racing, kendi açık tekerlekli yarış aracını tasarlayıp üretmek için bir araya gelen Formula Student takımıdır." data-en="Founded in 2026 at Sakarya University, SAÜ Pars Racing is a Formula Student team bringing students together to design and build a single-seater race car.">2026 yılında Sakarya Üniversitesi bünyesinde kurulan SAÜ Pars Racing, kendi açık tekerlekli yarış aracını tasarlayıp üretmek için bir araya gelen Formula Student takımıdır.</p>
         </div>
         <div class="wrap">
-          <div class="hero-media" role="img" aria-label="Formula Student yarış araçları ve pist"></div>
+          <div class="hero-media reveal reveal-delay-3" role="img" aria-label="Formula Student yarış araçları ve pist"></div>
         </div>
       </section>
 
       <section class="section milk-deep">
         <div class="wrap two-col">
-          <div>
+          <div class="reveal">
             <p class="eyebrow" data-tr="Formula Student Nedir?" data-en="What is Formula Student?">Formula Student Nedir?</p>
             <h2 data-tr="Üniversite öğrencilerinin<br><em>kendi</em> yarış aracı." data-en="A race car built<br>by <em>students.</em>">Üniversite öğrencilerinin<br><em>kendi</em> yarış aracı.</h2>
           </div>
-          <div>
+          <div class="reveal reveal-delay-1">
             <p class="lead" data-tr="Formula Student, dünya genelinde üniversite öğrencilerinin kurallara uygun açık tekerlekli bir yarış aracını sıfırdan tasarladığı, simüle ettiği ve ürettiği uluslararası bir mühendislik organizasyonudur." data-en="Formula Student is an international engineering competition where university students design, simulate, and manufacture a regulation-compliant single-seater race car from scratch.">Formula Student, dünya genelinde üniversite öğrencilerinin kurallara uygun açık tekerlekli bir yarış aracını sıfırdan tasarladığı, simüle ettiği ve ürettiği uluslararası bir mühendislik organizasyonudur.</p>
             <p class="lead" data-tr="Yarışmalarda yalnızca pistteki dinamik performans değil; mühendislik tasarımı, maliyet ve iş planı sunumları da değerlendirilir. 2026'da yola çıkan takımımız bu çok yönlü mühendislik kültürünü Sakarya'da inşa etmeyi hedefler." data-en="Teams are judged not only on dynamic track events, but also on engineering design, cost, and business presentations. Founded in 2026, our team builds this holistic engineering culture at Sakarya.">Yarışmalarda yalnızca pistteki dinamik performans değil; mühendislik tasarımı, maliyet ve iş planı sunumları da değerlendirilir. 2026'da yola çıkan takımımız bu çok yönlü mühendislik kültürünü Sakarya'da inşa etmeyi hedefler.</p>
             <button class="link-underline" onclick="openPage('about')" data-tr="Hakkımızda ve Etapları İncele" data-en="Explore About & Events">Hakkımızda ve Etapları İncele</button>
@@ -667,11 +776,11 @@
     <div class="page-view" id="page-about">
       <section class="section">
         <div class="wrap two-col">
-          <div>
+          <div class="reveal">
             <p class="eyebrow" data-tr="Hakkımızda · Kuruluş 2026" data-en="About Us · Founded 2026">Hakkımızda · Kuruluş 2026</p>
             <h2 data-tr="2026'da kurulan<br>yeni bir <em>başlangıç.</em>" data-en="A new chapter<br>founded in <em>2026.</em>">2026'da kurulan<br>yeni bir <em>başlangıç.</em></h2>
           </div>
-          <div>
+          <div class="reveal reveal-delay-1">
             <p class="lead" data-tr="SAÜ Pars Racing, 2026 yılında Sakarya Üniversitesi bünyesinde kurulmuş bir öğrenci motorsporları topluluğu ve Formula Student takımıdır." data-en="SAÜ Pars Racing is a student motorsport community and Formula Student team founded in 2026 at Sakarya University.">SAÜ Pars Racing, 2026 yılında Sakarya Üniversitesi bünyesinde kurulmuş bir öğrenci motorsporları topluluğu ve Formula Student takımıdır.</p>
             <p class="lead" data-tr="Amacımız; fakülte derslerinde öğrenilen teorik mühendislik bilgisini CAD modelleme, yapısal ve akış simülasyonları, üretim ve test süreçleriyle birleştirerek ilk yarış aracımızı pistlere çıkarmaktır." data-en="Our mission is to bridge classroom engineering theory with CAD, simulation, manufacturing, and testing to bring our first race car to the track.">Amacımız; fakülte derslerinde öğrenilen teorik mühendislik bilgisini CAD modelleme, yapısal ve akış simülasyonları, üretim ve test süreçleriyle birleştirerek ilk yarış aracımızı pistlere çıkarmaktır.</p>
           </div>
@@ -680,12 +789,12 @@
 
       <section class="charcoal-band">
         <div class="wrap two-col">
-          <div class="fs-box">
+          <div class="fs-box reveal">
             <h3 data-tr="Formula Student Vizyonu" data-en="Formula Student Vision">Formula Student Vizyonu</h3>
             <p data-tr="Formula Student, öğrencilere bir aracı yalnızca hızlandırmayı değil; kurallara bağlı kalmayı, bütçe ve zaman yönetimini, teknik dokümantasyonu ve takım içi şeffaflığı öğretir." data-en="Formula Student teaches students more than speed—it demands regulatory discipline, cost and schedule control, engineering documentation, and team transparency.">Formula Student, öğrencilere bir aracı yalnızca hızlandırmayı değil; kurallara bağlı kalmayı, bütçe ve zaman yönetimini, teknik dokümantasyonu ve takım içi şeffaflığı öğretir.</p>
             <p data-tr="SAÜ Pars Racing olarak sıfırdan kurduğumuz bu yapıda her üyenin tasarım ve üretim sürecinde aktif rol almasını önemsiyoruz." data-en="In the ground-up structure we established in 2026, every member takes active ownership across design and manufacturing.">SAÜ Pars Racing olarak sıfırdan kurduğumuz bu yapıda her üyenin tasarım ve üretim sürecinde aktif rol almasını önemsiyoruz.</p>
           </div>
-          <div>
+          <div class="reveal reveal-delay-1">
             <p class="eyebrow" data-tr="Değerlerimiz" data-en="Our Values">Değerlerimiz</p>
             <p class="lead" style="color:var(--milk-deep);" data-tr="Veriye dayalı karar alma, sade ve işlevsel tasarım, disiplinli çalışma ve kalıcı bir mühendislik mirası bırakmak temel yaklaşımımızdır." data-en="Data-driven decision-making, clean and functional design, disciplined execution, and a lasting engineering legacy define how we work.">Veriye dayalı karar alma, sade ve işlevsel tasarım, disiplinli çalışma ve kalıcı bir mühendislik mirası bırakmak temel yaklaşımımızdır.</p>
             <button class="link-underline" style="color:var(--milk);" onclick="openPage('engineering')" data-tr="Mühendislik Birimlerini Gör" data-en="Explore Engineering">Mühendislik Birimlerini Gör</button>
@@ -696,7 +805,7 @@
       <!-- FORMULA STUDENT ETAPLARI -->
       <section class="fs-section" id="formula-student-events">
         <div class="wrap fs-grid">
-          <div class="fs-left">
+          <div class="fs-left reveal">
             <p class="fs-eyebrow">03 / Formula Student</p>
             <h2>Bir yarıştan<br><em>daha fazlası.</em></h2>
             <p class="fs-intro">
@@ -716,7 +825,7 @@
             </div>
           </div>
 
-          <div class="fs-right">
+          <div class="fs-right reveal reveal-delay-1">
             <div class="group-label">
               <span>Statik Etaplar</span>
               <span>03</span>
@@ -823,31 +932,31 @@
     <div class="page-view" id="page-engineering">
       <section class="section">
         <div class="wrap">
-          <p class="eyebrow" data-tr="Mühendislik Birimleri" data-en="Engineering Divisions">Mühendislik Birimleri</p>
-          <h2 data-tr="Alt sistemler ve<br>mühendislik <em>disiplini.</em>" data-en="Subsystems and<br>engineering <em>discipline.</em>">Alt sistemler ve<br>mühendislik <em>disiplini.</em></h2>
+          <p class="eyebrow reveal" data-tr="Mühendislik Birimleri" data-en="Engineering Divisions">Mühendislik Birimleri</p>
+          <h2 class="reveal reveal-delay-1" data-tr="Alt sistemler ve<br>mühendislik <em>disiplini.</em>" data-en="Subsystems and<br>engineering <em>discipline.</em>">Alt sistemler ve<br>mühendislik <em>disiplini.</em></h2>
 
           <div class="index-list">
-            <div class="index-row">
+            <div class="index-row reveal">
               <div class="index-num">01</div>
               <div class="index-title" data-tr="Şasi Ergonomi" data-en="Chassis & Ergonomics">Şasi Ergonomi</div>
               <p class="index-desc" data-tr="Borulu veya monokok şasi mimarisi, kural uyumlu güvenlik hücreleri ve farklı boylardaki sürücüler için pedal kutusu, koltuk ve görüş açısı ergonomisi." data-en="Chassis architecture, regulation-compliant safety structures, and driver ergonomics covering pedal box, seating, and visibility.">Borulu veya monokok şasi mimarisi, kural uyumlu güvenlik hücreleri ve farklı boylardaki sürücüler için pedal kutusu, koltuk ve görüş açısı ergonomisi.</p>
             </div>
-            <div class="index-row">
+            <div class="index-row reveal reveal-delay-1">
               <div class="index-num">02</div>
               <div class="index-title" data-tr="Araç Dinamiği" data-en="Vehicle Dynamics">Araç Dinamiği</div>
               <p class="index-desc" data-tr="Süspansiyon kinematiği, ağırlık transferi, direksiyon geometrisi, lastik davranış analizi ve viraj dengesi optimizasyonu." data-en="Suspension kinematics, load transfer, steering geometry, tire behavior modeling, and cornering balance optimization.">Süspansiyon kinematiği, ağırlık transferi, direksiyon geometrisi, lastik davranış analizi ve viraj dengesi optimizasyonu.</p>
             </div>
-            <div class="index-row">
+            <div class="index-row reveal reveal-delay-2">
               <div class="index-num">03</div>
               <div class="index-title" data-tr="Aerodinamik" data-en="Aerodynamics">Aerodinamik</div>
               <p class="index-desc" data-tr="CFD simülasyonlarıyla geliştirilen kanat paketleri, taban altı/difüzör çözümleri ve radyatör soğutma kanalları." data-en="CFD-developed aero packages, underbody flow management, and cooling duct optimization.">CFD simülasyonlarıyla geliştirilen kanat paketleri, taban altı/difüzör çözümleri ve radyatör soğutma kanalları.</p>
             </div>
-            <div class="index-row">
+            <div class="index-row reveal reveal-delay-3">
               <div class="index-num">04</div>
               <div class="index-title" data-tr="Güç Aktarma" data-en="Powertrain">Güç Aktarma</div>
               <p class="index-desc" data-tr="Kural kısıtlarına uygun emme sistemi, yağlama ve soğutma çözümleri ile aktarma organlarının uyumlu çalışması." data-en="Regulation-compliant intake design, lubrication and cooling integration, and drivetrain reliability.">Kural kısıtlarına uygun emme sistemi, yağlama ve soğutma çözümleri ile aktarma organlarının uyumlu çalışması.</p>
             </div>
-            <div class="index-row">
+            <div class="index-row reveal reveal-delay-3">
               <div class="index-num">05</div>
               <div class="index-title" data-tr="Elektronik & Veri" data-en="Electronics & Data">Elektronik & Veri</div>
               <p class="index-desc" data-tr="Motor kontrol ünitesi (ECU) yönetimi, güvenlik devreleri, sensör entegrasyonu ve veri toplama altyapısı." data-en="ECU management, safety interlock systems, sensor integration, and data acquisition.">Motor kontrol ünitesi (ECU) yönetimi, güvenlik devreleri, sensör entegrasyonu ve veri toplama altyapısı.</p>
@@ -861,11 +970,11 @@
     <div class="page-view" id="page-join">
       <section class="section">
         <div class="wrap two-col">
-          <div>
+          <div class="reveal">
             <p class="eyebrow" data-tr="Aramıza Katıl" data-en="Join the Team">Aramıza Katıl</p>
             <h2 data-tr="2026'da kurulan<br>takımda <em>yerini</em> al." data-en="Take your seat<br>in our <em>2026</em> lineup.">2026'da kurulan<br>takımda <em>yerini</em> al.</h2>
           </div>
-          <div>
+          <div class="reveal reveal-delay-1">
             <p class="lead" data-tr="Şasi ergonomi, araç dinamiği, aerodinamik, güç aktarma, elektronik veya organizasyon/sponsorluk alanlarında sorumluluk almak isteyen tüm Sakarya Üniversitesi öğrencilerini bekliyoruz." data-en="We welcome Sakarya University students eager to contribute across chassis ergonomics, vehicle dynamics, aerodynamics, powertrain, electronics, or operations.">Şasi ergonomi, araç dinamiği, aerodinamik, güç aktarma, elektronik veya organizasyon/sponsorluk alanlarında sorumluluk almak isteyen tüm Sakarya Üniversitesi öğrencilerini bekliyoruz.</p>
             <p class="lead" data-tr="Öncelikli kriterimiz unvan veya geçmiş deneyimden ziyade öğrenme isteği, sorumluluk bilinci ve düzenli çalışmadır." data-en="We value curiosity, accountability, and consistent commitment above all else.">Öncelikli kriterimiz unvan veya geçmiş deneyimden ziyade öğrenme isteği, sorumluluk bilinci ve düzenli çalışmadır.</p>
             <a class="link-underline" href="mailto:pars@parsracing.org?subject=SAU%20Pars%20Racing%20Uye%20Basvurusu" data-tr="E-Posta ile Başvur" data-en="Apply via Email">E-Posta ile Başvur</a>
@@ -878,13 +987,21 @@
     <div class="page-view" id="page-sponsorship">
       <section class="section">
         <div class="wrap two-col">
-          <div>
+          <div class="reveal">
             <p class="eyebrow" data-tr="Sponsorluk & İş Birliği" data-en="Sponsorship & Partnerships">Sponsorluk & İş Birliği</p>
             <h2 data-tr="Bu yolculuğa<br><em>ortak</em> olun." data-en="Fuel our<br><em>journey.</em>">Bu yolculuğa<br><em>ortak</em> olun.</h2>
             <p class="lead" style="margin-top:20px;" data-tr="2026 yılında kurulan Formula Student takımımıza malzeme, üretim, yazılım veya maddi destek sağlayarak mühendislik eğitimine ve yarış aracımızın gelişimine doğrudan katkı sunabilirsiniz." data-en="Support our Formula Student team founded in 2026 through materials, manufacturing, software, or funding, and help bring our race car to the track.">2026 yılında kurulan Formula Student takımımıza malzeme, üretim, yazılım veya maddi destek sağlayarak mühendislik eğitimine ve yarış aracımızın gelişimine doğrudan katkı sunabilirsiniz.</p>
+
+            <div class="sponsors-board">
+              <div class="sponsors-board-head">
+                <span data-tr="Sponsorlar Listesi" data-en="Partners & Sponsors">Sponsorlar Listesi</span>
+                <span>2026</span>
+              </div>
+              <p class="gold-whisper" data-tr="hmmm. şu anlık burası boş — buraya adını <span class='gold-letters'>altın harflerle</span> yazdıran ilk kişi siz olmak ister miydiniz?" data-en="hmmm. this space is empty for now — would you like to be the first to have your name written here in <span class='gold-letters'>gold letters</span>?">hmmm. şu anlık burası boş — buraya adını <span class="gold-letters">altın harflerle</span> yazdıran ilk kişi siz olmak ister miydiniz?</p>
+            </div>
           </div>
 
-          <form id="contactForm">
+          <form id="contactForm" class="reveal reveal-delay-1">
             <label><span data-tr="Ad *" data-en="First Name *">Ad *</span><input name="firstName" required></label>
             <label><span data-tr="Soyad *" data-en="Last Name *">Soyad *</span><input name="lastName" required></label>
             <label class="full"><span data-tr="Firma / Kurum" data-en="Company / Organization">Firma / Kurum</span><input name="company"></label>
@@ -923,6 +1040,26 @@
     }
     langButton.addEventListener('click', () => setLanguage(language === 'tr' ? 'en' : 'tr'));
 
+    // SCROLL REVEAL
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    function refreshReveals() {
+      document.querySelectorAll('.reveal').forEach(el => {
+        el.classList.remove('is-visible');
+        observer.observe(el);
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+          requestAnimationFrame(() => el.classList.add('is-visible'));
+        }
+      });
+    }
+
     const pageButtons = document.querySelectorAll('.nav-btn[data-page]');
     const pageViews = document.querySelectorAll('.page-view');
     const nav = document.getElementById('nav');
@@ -940,6 +1077,7 @@
       nav.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(refreshReveals, 50);
     }
 
     pageButtons.forEach(btn => {
@@ -987,7 +1125,7 @@
             <circle cx="170" cy="95" r="34" fill="none" stroke="#141517" stroke-width="1.8" />
             <circle cx="350" cy="95" r="34" fill="none" stroke="#141517" stroke-width="1.8" />
             <line x1="170" y1="95" x2="350" y2="95" stroke="#141517" stroke-width="2.5" />
-            <circle cx="260" cy="62" r="6" fill="#141517">
+            <circle cx="260" cy="62" r="6" fill="#c5a059">
               <animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite" />
             </circle>
           </svg>
@@ -1009,7 +1147,7 @@
               <animate attributeName="height" values="45;80;60;80" dur="2.6s" repeatCount="indefinite" />
               <animate attributeName="y" values="100;65;85;65" dur="2.6s" repeatCount="indefinite" />
             </rect>
-            <rect x="345" y="45" width="44" height="100" fill="#141517" opacity="0.45">
+            <rect x="345" y="45" width="44" height="100" fill="#c5a059">
               <animate attributeName="height" values="60;100;75;100" dur="2.6s" repeatCount="indefinite" />
               <animate attributeName="y" values="85;45;70;45" dur="2.6s" repeatCount="indefinite" />
             </rect>
@@ -1024,7 +1162,7 @@
         svg: `
           <svg viewBox="0 0 520 190">
             <polyline points="90,135 180,105 260,115 350,65 430,45" fill="none" stroke="#141517" stroke-width="2.5" />
-            <circle cx="430" cy="45" r="6" fill="#141517">
+            <circle cx="430" cy="45" r="6" fill="#c5a059">
               <animate attributeName="r" values="5;9;5" dur="1.8s" repeatCount="indefinite" />
             </circle>
             <line x1="90" y1="145" x2="430" y2="145" stroke="#dedad2" stroke-width="1.5" />
@@ -1056,7 +1194,7 @@
             <circle cx="195" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
             <circle cx="325" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
             <path id="skidPath" d="M 241 95 A 46 46 0 1 0 195 141 C 235 141, 285 49, 325 49 A 46 46 0 1 1 325 141 C 285 141, 235 49, 195 49 A 46 46 0 0 0 149 95" fill="none" stroke="#141517" stroke-width="1.8" stroke-dasharray="5 5" />
-            <circle r="6" fill="#141517">
+            <circle r="6" fill="#c5a059">
               <animateMotion dur="3.6s" repeatCount="indefinite">
                 <mpath href="#skidPath" />
               </animateMotion>
@@ -1072,7 +1210,7 @@
         svg: `
           <svg viewBox="0 0 520 190">
             <path id="autoPath" d="M 80 125 Q 150 35 220 115 T 350 75 Q 410 45 440 120" fill="none" stroke="#141517" stroke-width="2.5" stroke-dasharray="6 5" />
-            <circle r="6" fill="#141517">
+            <circle r="6" fill="#c5a059">
               <animateMotion dur="2.6s" repeatCount="indefinite">
                 <mpath href="#autoPath" />
               </animateMotion>
@@ -1088,7 +1226,7 @@
         svg: `
           <svg viewBox="0 0 520 190">
             <path id="endurPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#141517" stroke-width="2.5" stroke-dasharray="8 6" />
-            <circle r="6" fill="#141517">
+            <circle r="6" fill="#c5a059">
               <animateMotion dur="3.6s" repeatCount="indefinite">
                 <mpath href="#endurPath" />
               </animateMotion>
@@ -1105,7 +1243,7 @@
           <svg viewBox="0 0 520 190">
             <path d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#dedad2" stroke-width="10" />
             <path id="effPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#141517" stroke-width="2" />
-            <circle r="6" fill="#141517">
+            <circle r="6" fill="#c5a059">
               <animateMotion dur="4s" repeatCount="indefinite">
                 <mpath href="#effPath" />
               </animateMotion>
@@ -1146,6 +1284,7 @@
     });
 
     selectEvent("design");
+    refreshReveals();
   </script>
 </body>
 </html>
