@@ -156,6 +156,51 @@
       margin: 6px 0;
     }
 
+    /* SCROLL PIXEL FORMULA CAR TRACK */
+    .pixel-track-bar {
+      position: relative;
+      width: 100%;
+      height: 20px;
+      background: var(--milk-deep);
+      border-top: 1px solid var(--line);
+      overflow: visible;
+    }
+    .pixel-track-base {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: var(--line);
+    }
+    .pixel-track-gold {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      height: 2px;
+      width: 0%;
+      transform: translateY(-50%);
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(197, 160, 89, 0.45);
+      transition: width 0.06s linear;
+    }
+    .pixel-car-runner {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: left 0.06s linear;
+      z-index: 2;
+    }
+    .pixel-car-svg {
+      display: block;
+      width: 34px;
+      height: 16px;
+      image-rendering: pixelated;
+    }
+
     /* PAGE SYSTEM */
     .page-view { display: none; }
     .page-view.active { display: block; animation: pageFade 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -212,7 +257,7 @@
       width: 100%;
       aspect-ratio: 21 / 9;
       min-height: 340px;
-      background: var(--charcoal-soft) url("hero-fs.jpg") center/cover;
+      background: var(--charcoal-soft) url("formula.jpg") center/cover;
       border: 1px solid var(--line);
       position: relative;
       overflow: hidden;
@@ -304,6 +349,65 @@
       margin: 0 0 14px;
     }
     .fs-box p:last-child { margin-bottom: 0; }
+
+    /* TEAM MEMBERS IN ABOUT */
+    .team-section {
+      padding: 96px 0;
+      background: var(--milk-deep);
+      border-top: 1px solid var(--line);
+    }
+    .team-header-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 7vw;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+    .team-photo-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 280px;
+      background: var(--charcoal-soft) url("teammember.jpeg") center/cover;
+      border: 1px solid var(--line);
+      margin-bottom: 44px;
+    }
+    .team-units-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .team-unit-card {
+      background: var(--milk);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--gold);
+      padding: 26px 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .team-unit-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+    }
+    .team-unit-code {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .team-unit-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin: 0 0 10px;
+    }
+    .team-unit-desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
 
     /* DISCIPLINES INDEX */
     .index-list {
@@ -685,6 +789,9 @@
     .socials a:hover, .socials button:hover { opacity: 0.55; }
 
     /* RESPONSIVE */
+    @media (max-width: 1020px) {
+      .team-units-grid { grid-template-columns: repeat(2, 1fr); }
+    }
     @media (max-width: 920px) {
       .fs-grid {
         grid-template-columns: 1fr;
@@ -712,8 +819,8 @@
       .nav.open { display: flex; }
       .hero { padding: 56px 0 40px; }
       .hero-media { aspect-ratio: 4 / 3; min-height: 250px; }
-      .section, .charcoal-band, .fs-section { padding: 72px 0; }
-      .two-col, .index-row {
+      .section, .charcoal-band, .fs-section, .team-section { padding: 72px 0; }
+      .two-col, .index-row, .team-header-grid, .team-units-grid {
         grid-template-columns: 1fr;
         gap: 24px;
       }
@@ -728,7 +835,7 @@
   <div class="site-header">
     <header class="wrap">
       <a class="brand" onclick="openPage('home')">
-        <img src="logo.jpg" alt="SAÜ Pars Racing Logosu">
+        <img src="logo.jpg.jpg" alt="SAÜ Pars Racing Logosu">
         <span>Pars Racing</span>
       </a>
       <button class="menu-button" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
@@ -741,6 +848,31 @@
         <button class="language" id="lang" type="button">EN</button>
       </nav>
     </header>
+
+    <!-- KAYDIRMA İLE İLERLEYEN PİKSEL FORMULA STUDENT ARACI -->
+    <div class="pixel-track-bar" aria-hidden="true">
+      <div class="pixel-track-base"></div>
+      <div class="pixel-track-gold" id="pixelTrackGold"></div>
+      <div class="pixel-car-runner" id="pixelCarRunner">
+        <svg class="pixel-car-svg" viewBox="0 0 17 8" shape-rendering="crispEdges">
+          <!-- Arka kanat -->
+          <rect x="0" y="1" width="2" height="5" fill="#141517"/>
+          <rect x="0" y="1" width="2" height="1" fill="#c5a059"/>
+          <!-- Gövde -->
+          <rect x="2" y="3" width="9" height="3" fill="#141517"/>
+          <rect x="11" y="4" width="4" height="2" fill="#141517"/>
+          <!-- Burun ve altın çizgi -->
+          <rect x="15" y="4" width="2" height="1" fill="#c5a059"/>
+          <rect x="5" y="3" width="4" height="1" fill="#c5a059"/>
+          <!-- Kokpit / sürücü kaskı -->
+          <rect x="7" y="1" width="3" height="2" fill="#fbf9f5"/>
+          <rect x="8" y="2" width="2" height="1" fill="#141517"/>
+          <!-- Tekerlekler -->
+          <rect x="3" y="6" width="3" height="2" fill="#141517"/>
+          <rect x="12" y="6" width="3" height="2" fill="#141517"/>
+        </svg>
+      </div>
+    </div>
   </div>
 
   <main id="top">
@@ -772,7 +904,7 @@
       </section>
     </div>
 
-    <!-- SAYFA 2: HAKKIMIZDA + ETAPLAR -->
+    <!-- SAYFA 2: HAKKIMIZDA + TEAM MEMBERS + ETAPLAR -->
     <div class="page-view" id="page-about">
       <section class="section">
         <div class="wrap two-col">
@@ -783,6 +915,54 @@
           <div class="reveal reveal-delay-1">
             <p class="lead" data-tr="SAÜ Pars Racing, 2026 yılında Sakarya Üniversitesi bünyesinde kurulmuş bir öğrenci motorsporları topluluğu ve Formula Student takımıdır." data-en="SAÜ Pars Racing is a student motorsport community and Formula Student team founded in 2026 at Sakarya University.">SAÜ Pars Racing, 2026 yılında Sakarya Üniversitesi bünyesinde kurulmuş bir öğrenci motorsporları topluluğu ve Formula Student takımıdır.</p>
             <p class="lead" data-tr="Amacımız; fakülte derslerinde öğrenilen teorik mühendislik bilgisini CAD modelleme, yapısal ve akış simülasyonları, üretim ve test süreçleriyle birleştirerek ilk yarış aracımızı pistlere çıkarmaktır." data-en="Our mission is to bridge classroom engineering theory with CAD, simulation, manufacturing, and testing to bring our first race car to the track.">Amacımız; fakülte derslerinde öğrenilen teorik mühendislik bilgisini CAD modelleme, yapısal ve akış simülasyonları, üretim ve test süreçleriyle birleştirerek ilk yarış aracımızı pistlere çıkarmaktır.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM MEMBERS (BİRİMLERE AYRILMIŞ, İSİMSİZ) -->
+      <section class="team-section" id="team-members">
+        <div class="wrap">
+          <div class="team-header-grid reveal">
+            <div>
+              <p class="eyebrow" data-tr="Team Members · Birimler" data-en="Team Members · Divisions">Team Members · Birimler</p>
+              <h2 data-tr="Disiplinlere ayrılan<br><em>takım</em> kadrosu." data-en="Structured across<br><em>engineering</em> units.">Disiplinlere ayrılan<br><em>takım</em> kadrosu.</h2>
+            </div>
+            <p class="lead" style="margin:0;" data-tr="Ekibimiz 2026 kuruluş yapısıyla kendi uzmanlık alanlarına odaklanan birimlerden oluşur; her ekip üyesi kendi alt sisteminin tasarım ve doğrulamasından sorumludur." data-en="Organized around specialized units from our 2026 foundation, our team members take direct ownership across each subsystem.">Ekibimiz 2026 kuruluş yapısıyla kendi uzmanlık alanlarına odaklanan birimlerden oluşur; her ekip üyesi kendi alt sisteminin tasarım ve doğrulamasından sorumludur.</p>
+          </div>
+
+          <div class="team-photo-box reveal reveal-delay-1" role="img" aria-label="SAÜ Pars Racing ekip üyeleri"></div>
+
+          <div class="team-units-grid">
+            <div class="team-unit-card reveal">
+              <div class="team-unit-code">UNIT 01</div>
+              <h3 class="team-unit-title">Vehicle Dynamics</h3>
+              <p class="team-unit-desc" data-tr="Süspansiyon geometrisi, ağırlık transferi, direksiyon tepkisi ve viraj dengesi üzerine çalışan ekip üyeleri." data-en="Team members focused on suspension kinematics, weight transfer, steering response, and cornering balance.">Süspansiyon geometrisi, ağırlık transferi, direksiyon tepkisi ve viraj dengesi üzerine çalışan ekip üyeleri.</p>
+            </div>
+            <div class="team-unit-card reveal reveal-delay-1">
+              <div class="team-unit-code">UNIT 02</div>
+              <h3 class="team-unit-title">Aerodynamics</h3>
+              <p class="team-unit-desc" data-tr="CFD analizleri, kanat tasarımları, hava yönlendirme ve soğutma kanalları üzerinde çalışan ekip üyeleri." data-en="Team members working on CFD simulations, wing elements, airflow management, and cooling ducts.">CFD analizleri, kanat tasarımları, hava yönlendirme ve soğutma kanalları üzerinde çalışan ekip üyeleri.</p>
+            </div>
+            <div class="team-unit-card reveal reveal-delay-2">
+              <div class="team-unit-code">UNIT 03</div>
+              <h3 class="team-unit-title">Chassis &amp; Ergonomics</h3>
+              <p class="team-unit-desc" data-tr="Şasi yapısı, güvenlik hücreleri, pedal kutusu, koltuk ve sürücü ergonomisi üzerinde çalışan ekip üyeleri." data-en="Team members developing chassis structure, safety cells, pedal box, seating, and driver ergonomics.">Şasi yapısı, güvenlik hücreleri, pedal kutusu, koltuk ve sürücü ergonomisi üzerinde çalışan ekip üyeleri.</p>
+            </div>
+            <div class="team-unit-card reveal">
+              <div class="team-unit-code">UNIT 04</div>
+              <h3 class="team-unit-title">Powertrain</h3>
+              <p class="team-unit-desc" data-tr="Motor entegrasyonu, emme manifoldu, yağlama/soğutma ve aktarma sistemleri üzerinde çalışan ekip üyeleri." data-en="Team members focused on engine integration, intake design, lubrication/cooling, and drivetrain systems.">Motor entegrasyonu, emme manifoldu, yağlama/soğutma ve aktarma sistemleri üzerinde çalışan ekip üyeleri.</p>
+            </div>
+            <div class="team-unit-card reveal reveal-delay-1">
+              <div class="team-unit-code">UNIT 05</div>
+              <h3 class="team-unit-title">Electronics &amp; Data</h3>
+              <p class="team-unit-desc" data-tr="ECU yapılandırması, sensör ağları, güvenlik devreleri ve telemetri altyapısı üzerinde çalışan ekip üyeleri." data-en="Team members handling ECU configuration, sensor networks, safety circuits, and data acquisition.">ECU yapılandırması, sensör ağları, güvenlik devreleri ve telemetri altyapısı üzerinde çalışan ekip üyeleri.</p>
+            </div>
+            <div class="team-unit-card reveal reveal-delay-2">
+              <div class="team-unit-code">UNIT 06</div>
+              <h3 class="team-unit-title">Operations &amp; Sponsorships</h3>
+              <p class="team-unit-desc" data-tr="Maliyet/iş planı sunumları, sponsor ilişkileri, satın alma ve etkinlik koordinasyonunda görev alan ekip üyeleri." data-en="Team members leading cost and business presentations, partner relations, procurement, and operations.">Maliyet/iş planı sunumları, sponsor ilişkileri, satın alma ve etkinlik koordinasyonunda görev alan ekip üyeleri.</p>
+            </div>
           </div>
         </div>
       </section>
@@ -1060,6 +1240,22 @@
       });
     }
 
+    // PIXEL FORMULA CAR SCROLL PROGRESS + GOLD TRAIL
+    const pixelTrackGold = document.getElementById('pixelTrackGold');
+    const pixelCarRunner = document.getElementById('pixelCarRunner');
+
+    function updatePixelCarScroll() {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const rawProgress = docHeight > 0 ? window.scrollY / docHeight : 0;
+      const progress = Math.max(0, Math.min(1, rawProgress));
+      const pct = (progress * 100).toFixed(2);
+      pixelTrackGold.style.width = `${pct}%`;
+      pixelCarRunner.style.left = `${pct}%`;
+    }
+
+    window.addEventListener('scroll', updatePixelCarScroll, { passive: true });
+    window.addEventListener('resize', updatePixelCarScroll);
+
     const pageButtons = document.querySelectorAll('.nav-btn[data-page]');
     const pageViews = document.querySelectorAll('.page-view');
     const nav = document.getElementById('nav');
@@ -1077,7 +1273,10 @@
       nav.classList.remove('open');
       menuButton.setAttribute('aria-expanded', 'false');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      setTimeout(refreshReveals, 50);
+      setTimeout(() => {
+        refreshReveals();
+        updatePixelCarScroll();
+      }, 60);
     }
 
     pageButtons.forEach(btn => {
@@ -1285,6 +1484,7 @@
 
     selectEvent("design");
     refreshReveals();
+    updatePixelCarScroll();
   </script>
 </body>
 </html>
