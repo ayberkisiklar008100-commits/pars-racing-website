@@ -20,7 +20,9 @@
       --muted-light: #b5b8be;
       --line: #dedad2;
       --gold: #c5a059;
-      --gold-soft: rgba(197, 160, 89, 0.22);
+      --gold-soft: rgba(197, 160, 89, 0.24);
+      --radius: 16px;
+      --radius-sm: 12px;
       --max: 1320px;
     }
 
@@ -95,7 +97,7 @@
       width: 42px;
       height: 42px;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 10px;
       transition: transform 0.35s ease;
     }
     .brand:hover img { transform: scale(1.04); }
@@ -103,7 +105,7 @@
     .nav {
       display: flex;
       align-items: center;
-      gap: 30px;
+      gap: 32px;
       font-size: 11px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -156,13 +158,17 @@
       margin: 6px 0;
     }
 
-    /* SCROLL PIXEL FORMULA CAR TRACK */
+    /* BOTTOM PIXEL FORMULA CAR TRACK */
+    .bottom-pixel-rail {
+      width: 100%;
+      background: var(--milk-deep);
+      border-top: 1px solid var(--line);
+      padding: 10px 0;
+    }
     .pixel-track-bar {
       position: relative;
       width: 100%;
-      height: 20px;
-      background: var(--milk-deep);
-      border-top: 1px solid var(--line);
+      height: 22px;
       overflow: visible;
     }
     .pixel-track-base {
@@ -182,7 +188,7 @@
       width: 0%;
       transform: translateY(-50%);
       background: var(--gold);
-      box-shadow: 0 0 8px rgba(197, 160, 89, 0.45);
+      box-shadow: 0 0 8px rgba(197, 160, 89, 0.5);
       transition: width 0.06s linear;
     }
     .pixel-car-runner {
@@ -259,6 +265,7 @@
       min-height: 340px;
       background: var(--charcoal-soft) url("formula.jpg") center/cover;
       border: 1px solid var(--line);
+      border-radius: var(--radius);
       position: relative;
       overflow: hidden;
     }
@@ -337,6 +344,7 @@
       color: var(--milk);
       padding: 40px 36px;
       border: 1px solid rgba(197, 160, 89, 0.28);
+      border-radius: var(--radius);
     }
     .fs-box h3 {
       font-size: 32px;
@@ -350,66 +358,12 @@
     }
     .fs-box p:last-child { margin-bottom: 0; }
 
-    /* TEAM MEMBERS IN ABOUT */
-    .team-section {
+    /* DISCIPLINES INDEX INSIDE ABOUT */
+    .subsystems-box {
       padding: 96px 0;
-      background: var(--milk-deep);
+      background: var(--milk);
       border-top: 1px solid var(--line);
     }
-    .team-header-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 7vw;
-      align-items: end;
-      margin-bottom: 48px;
-    }
-    .team-photo-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 280px;
-      background: var(--charcoal-soft) url("teammember.jpeg") center/cover;
-      border: 1px solid var(--line);
-      margin-bottom: 44px;
-    }
-    .team-units-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .team-unit-card {
-      background: var(--milk);
-      border: 1px solid var(--line);
-      border-top: 2px solid var(--gold);
-      padding: 26px 24px;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-    .team-unit-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--gold);
-    }
-    .team-unit-code {
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      color: var(--gold);
-      font-weight: 600;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-    .team-unit-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: 28px;
-      font-weight: 500;
-      color: var(--charcoal);
-      margin: 0 0 10px;
-    }
-    .team-unit-desc {
-      margin: 0;
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: var(--muted);
-    }
-
-    /* DISCIPLINES INDEX */
     .index-list {
       border-top: 1px solid var(--charcoal);
       margin-top: 40px;
@@ -419,13 +373,14 @@
       grid-template-columns: 64px 1.1fr 1.3fr;
       gap: 24px;
       align-items: baseline;
-      padding: 26px 12px;
+      padding: 24px 18px;
       border-bottom: 1px solid var(--line);
-      transition: background 0.25s ease, padding-left 0.25s ease;
+      border-radius: var(--radius-sm);
+      transition: background 0.25s ease, transform 0.25s ease;
     }
     .index-row:hover {
-      background: rgba(197, 160, 89, 0.06);
-      padding-left: 20px;
+      background: rgba(197, 160, 89, 0.07);
+      transform: translateX(4px);
     }
     .index-num {
       font-size: 11px;
@@ -443,6 +398,118 @@
       line-height: 1.75;
       color: var(--muted);
       margin: 0;
+    }
+
+    /* TEAM MEMBERS IN ABOUT */
+    .team-section {
+      padding: 96px 0;
+      background: var(--milk-deep);
+      border-top: 1px solid var(--line);
+    }
+    .team-header-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 7vw;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+    .team-photo-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 280px;
+      background: var(--charcoal-soft) url("teammember.jpeg") center/cover;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 52px;
+    }
+    .unit-group {
+      margin-bottom: 48px;
+    }
+    .unit-group:last-child { margin-bottom: 0; }
+    .unit-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 22px;
+    }
+    .unit-group-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 500;
+      color: var(--charcoal);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .unit-group-title::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+    .unit-group-count {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .member-card {
+      background: var(--milk);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .member-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(20, 21, 23, 0.04);
+    }
+    .member-avatar-slot {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--milk-deep);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    .member-name {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.2;
+      min-height: 26px;
+    }
+    .member-name:empty::before {
+      content: "İsim Eklenecek";
+      color: #9da1a8;
+      font-style: italic;
+      font-weight: 400;
+    }
+    .member-role {
+      margin-top: 6px;
+      font-size: 11.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     /* FORMULA STUDENT ETAPLAR */
@@ -507,6 +574,7 @@
     .stage-card {
       background: var(--milk-deep);
       border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 24px;
     }
     .stage-top {
@@ -525,6 +593,7 @@
       padding: 4px 10px;
       background: var(--charcoal);
       color: var(--milk);
+      border-radius: 8px;
       border-bottom: 2px solid var(--gold);
       font-size: 9.5px;
       letter-spacing: 0.16em;
@@ -534,6 +603,7 @@
       height: 190px;
       background: var(--milk);
       border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
       display: grid;
       place-items: center;
       overflow: hidden;
@@ -574,6 +644,7 @@
     .group-label:first-child { margin-top: 0; }
     .event-item {
       border-bottom: 1px solid var(--line);
+      border-radius: var(--radius-sm);
       transition: background 0.2s ease;
     }
     .event-item.active {
@@ -583,7 +654,7 @@
       width: 100%;
       background: none;
       border: 0;
-      padding: 20px 12px;
+      padding: 20px 14px;
       display: grid;
       grid-template-columns: 36px 1fr 28px;
       align-items: center;
@@ -631,7 +702,7 @@
     }
     .event-panel-inner { overflow: hidden; }
     .event-body {
-      padding: 0 12px 20px 48px;
+      padding: 0 14px 20px 50px;
       font-size: 13.5px;
       line-height: 1.68;
       color: #3a3d42;
@@ -655,30 +726,72 @@
       animation: dashMove 2.2s linear infinite;
     }
 
-    /* SPONSOR LIST BOX */
-    .sponsors-board {
-      margin-top: 32px;
+    /* SPONSOR LIST SECTION (BIG HEADING + OVERLAID MESSAGE ON BOXES) */
+    .sponsors-list-section {
+      padding: 88px 0 104px;
       background: var(--milk-deep);
-      border: 1px solid var(--line);
-      border-left: 2px solid var(--gold);
-      padding: 28px 26px;
+      border-top: 1px solid var(--line);
     }
-    .sponsors-board-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
+    .sponsors-big-heading {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(44px, 6.2vw, 88px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      margin: 0 0 40px;
+    }
+    .sponsors-big-heading em {
+      font-style: italic;
+      color: #9e7b34;
+    }
+    .sponsors-overlay-wrap {
+      position: relative;
+    }
+    .sponsor-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      filter: blur(1.2px);
+      opacity: 0.55;
+      pointer-events: none;
+      user-select: none;
+    }
+    .sponsor-slot-box {
+      height: 138px;
+      background: var(--milk);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 20px;
+    }
+    .sponsors-overlay-banner {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 2;
+    }
+    .sponsors-overlay-card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(251, 249, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 32px 30px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(20, 21, 23, 0.08);
     }
     .gold-whisper {
       font-family: "Cormorant Garamond", serif;
-      font-size: clamp(21px, 2vw, 27px);
-      line-height: 1.45;
+      font-size: clamp(23px, 2.5vw, 32px);
+      line-height: 1.38;
       color: var(--charcoal);
       margin: 0;
     }
@@ -686,7 +799,7 @@
       font-style: italic;
       font-weight: 600;
       color: #9e7b34;
-      border-bottom: 1px solid var(--gold-soft);
+      border-bottom: 1px solid var(--gold);
     }
 
     /* FORM */
@@ -727,11 +840,11 @@
       background: var(--charcoal);
       color: var(--milk);
       border: 1px solid var(--charcoal);
+      border-radius: var(--radius-sm);
       font-size: 10.5px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       cursor: pointer;
-      border-radius: 0;
       transition: background 0.25s, color 0.25s, border-color 0.25s;
     }
     .btn-minimal:hover {
@@ -790,7 +903,8 @@
 
     /* RESPONSIVE */
     @media (max-width: 1020px) {
-      .team-units-grid { grid-template-columns: repeat(2, 1fr); }
+      .members-grid { grid-template-columns: repeat(2, 1fr); }
+      .sponsor-cards-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 920px) {
       .fs-grid {
@@ -798,7 +912,7 @@
         gap: 40px;
       }
       .fs-left { position: static; }
-      .event-body { padding-left: 12px; }
+      .event-body { padding-left: 14px; }
     }
     @media (max-width: 840px) {
       .wrap { width: calc(100% - 36px); }
@@ -819,12 +933,12 @@
       .nav.open { display: flex; }
       .hero { padding: 56px 0 40px; }
       .hero-media { aspect-ratio: 4 / 3; min-height: 250px; }
-      .section, .charcoal-band, .fs-section, .team-section { padding: 72px 0; }
-      .two-col, .index-row, .team-header-grid, .team-units-grid {
+      .section, .charcoal-band, .fs-section, .team-section, .subsystems-box, .sponsors-list-section { padding: 72px 0; }
+      .two-col, .index-row, .team-header-grid, .members-grid, .sponsor-cards-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 20px;
       }
-      .index-row { gap: 8px; padding: 20px 0; }
+      .index-row { gap: 8px; padding: 20px 14px; }
       form { grid-template-columns: 1fr; }
       .footer-inner { flex-direction: column; align-items: flex-start; }
     }
@@ -842,37 +956,11 @@
       <nav class="nav" id="nav">
         <button class="nav-btn active-page" data-page="home" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</button>
         <button class="nav-btn" data-page="about" data-tr="Hakkımızda" data-en="About">Hakkımızda</button>
-        <button class="nav-btn" data-page="engineering" data-tr="Mühendislik" data-en="Engineering">Mühendislik</button>
         <button class="nav-btn" data-page="join" data-tr="Aramıza Katıl" data-en="Join Us">Aramıza Katıl</button>
         <button class="nav-btn" data-page="sponsorship" data-tr="Sponsorluk" data-en="Partnerships">Sponsorluk</button>
         <button class="language" id="lang" type="button">EN</button>
       </nav>
     </header>
-
-    <!-- KAYDIRMA İLE İLERLEYEN PİKSEL FORMULA STUDENT ARACI -->
-    <div class="pixel-track-bar" aria-hidden="true">
-      <div class="pixel-track-base"></div>
-      <div class="pixel-track-gold" id="pixelTrackGold"></div>
-      <div class="pixel-car-runner" id="pixelCarRunner">
-        <svg class="pixel-car-svg" viewBox="0 0 17 8" shape-rendering="crispEdges">
-          <!-- Arka kanat -->
-          <rect x="0" y="1" width="2" height="5" fill="#141517"/>
-          <rect x="0" y="1" width="2" height="1" fill="#c5a059"/>
-          <!-- Gövde -->
-          <rect x="2" y="3" width="9" height="3" fill="#141517"/>
-          <rect x="11" y="4" width="4" height="2" fill="#141517"/>
-          <!-- Burun ve altın çizgi -->
-          <rect x="15" y="4" width="2" height="1" fill="#c5a059"/>
-          <rect x="5" y="3" width="4" height="1" fill="#c5a059"/>
-          <!-- Kokpit / sürücü kaskı -->
-          <rect x="7" y="1" width="3" height="2" fill="#fbf9f5"/>
-          <rect x="8" y="2" width="2" height="1" fill="#141517"/>
-          <!-- Tekerlekler -->
-          <rect x="3" y="6" width="3" height="2" fill="#141517"/>
-          <rect x="12" y="6" width="3" height="2" fill="#141517"/>
-        </svg>
-      </div>
-    </div>
   </div>
 
   <main id="top">
@@ -904,7 +992,7 @@
       </section>
     </div>
 
-    <!-- SAYFA 2: HAKKIMIZDA + TEAM MEMBERS + ETAPLAR -->
+    <!-- SAYFA 2: HAKKIMIZDA + MÜHENDİSLİK BİRİMLERİ + TEAM MEMBERS + ETAPLAR -->
     <div class="page-view" id="page-about">
       <section class="section">
         <div class="wrap two-col">
@@ -919,49 +1007,207 @@
         </div>
       </section>
 
-      <!-- TEAM MEMBERS (BİRİMLERE AYRILMIŞ, İSİMSİZ) -->
+      <!-- MÜHENDİSLİK BİRİMLERİ (HAKKIMIZDA İÇİNE TAŞINDI) -->
+      <section class="subsystems-box" id="engineering-subsystems">
+        <div class="wrap">
+          <p class="eyebrow reveal" data-tr="Mühendislik Birimleri" data-en="Engineering Divisions">Mühendislik Birimleri</p>
+          <h2 class="reveal reveal-delay-1" data-tr="Alt sistemler ve<br>mühendislik <em>disiplini.</em>" data-en="Subsystems and<br>engineering <em>discipline.</em>">Alt sistemler ve<br>mühendislik <em>disiplini.</em></h2>
+
+          <div class="index-list">
+            <div class="index-row reveal">
+              <div class="index-num">01</div>
+              <div class="index-title" data-tr="Şasi Ergonomi" data-en="Chassis & Ergonomics">Şasi Ergonomi</div>
+              <p class="index-desc" data-tr="Borulu veya monokok şasi mimarisi, kural uyumlu güvenlik hücreleri ve farklı boylardaki sürücüler için pedal kutusu, koltuk ve görüş açısı ergonomisi." data-en="Chassis architecture, regulation-compliant safety structures, and driver ergonomics covering pedal box, seating, and visibility.">Borulu veya monokok şasi mimarisi, kural uyumlu güvenlik hücreleri ve farklı boylardaki sürücüler için pedal kutusu, koltuk ve görüş açısı ergonomisi.</p>
+            </div>
+            <div class="index-row reveal reveal-delay-1">
+              <div class="index-num">02</div>
+              <div class="index-title" data-tr="Araç Dinamiği" data-en="Vehicle Dynamics">Araç Dinamiği</div>
+              <p class="index-desc" data-tr="Süspansiyon kinematiği, ağırlık transferi, direksiyon geometrisi, lastik davranış analizi ve viraj dengesi optimizasyonu." data-en="Suspension kinematics, load transfer, steering geometry, tire behavior modeling, and cornering balance optimization.">Süspansiyon kinematiği, ağırlık transferi, direksiyon geometrisi, lastik davranış analizi ve viraj dengesi optimizasyonu.</p>
+            </div>
+            <div class="index-row reveal reveal-delay-2">
+              <div class="index-num">03</div>
+              <div class="index-title" data-tr="Aerodinamik" data-en="Aerodynamics">Aerodinamik</div>
+              <p class="index-desc" data-tr="CFD simülasyonlarıyla geliştirilen kanat paketleri, taban altı/difüzör çözümleri ve radyatör soğutma kanalları." data-en="CFD-developed aero packages, underbody flow management, and cooling duct optimization.">CFD simülasyonlarıyla geliştirilen kanat paketleri, taban altı/difüzör çözümleri ve radyatör soğutma kanalları.</p>
+            </div>
+            <div class="index-row reveal reveal-delay-3">
+              <div class="index-num">04</div>
+              <div class="index-title" data-tr="Güç Aktarma" data-en="Powertrain">Güç Aktarma</div>
+              <p class="index-desc" data-tr="Kural kısıtlarına uygun emme sistemi, yağlama ve soğutma çözümleri ile aktarma organlarının uyumlu çalışması." data-en="Regulation-compliant intake design, lubrication and cooling integration, and drivetrain reliability.">Kural kısıtlarına uygun emme sistemi, yağlama ve soğutma çözümleri ile aktarma organlarının uyumlu çalışması.</p>
+            </div>
+            <div class="index-row reveal reveal-delay-3">
+              <div class="index-num">05</div>
+              <div class="index-title" data-tr="Elektronik & Veri" data-en="Electronics & Data">Elektronik & Veri</div>
+              <p class="index-desc" data-tr="Motor kontrol ünitesi (ECU) yönetimi, güvenlik devreleri, sensör entegrasyonu ve veri toplama altyapısı." data-en="ECU management, safety interlock systems, sensor integration, and data acquisition.">Motor kontrol ünitesi (ECU) yönetimi, güvenlik devreleri, sensör entegrasyonu ve veri toplama altyapısı.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEAM MEMBERS (BİRİMLERE GÖRE AYRI KUTUCUKLAR + İSİM/ÜNVAN) -->
       <section class="team-section" id="team-members">
         <div class="wrap">
           <div class="team-header-grid reveal">
             <div>
-              <p class="eyebrow" data-tr="Team Members · Birimler" data-en="Team Members · Divisions">Team Members · Birimler</p>
+              <p class="eyebrow" data-tr="Team Members · Kadro" data-en="Team Members · Lineup">Team Members · Kadro</p>
               <h2 data-tr="Disiplinlere ayrılan<br><em>takım</em> kadrosu." data-en="Structured across<br><em>engineering</em> units.">Disiplinlere ayrılan<br><em>takım</em> kadrosu.</h2>
             </div>
-            <p class="lead" style="margin:0;" data-tr="Ekibimiz 2026 kuruluş yapısıyla kendi uzmanlık alanlarına odaklanan birimlerden oluşur; her ekip üyesi kendi alt sisteminin tasarım ve doğrulamasından sorumludur." data-en="Organized around specialized units from our 2026 foundation, our team members take direct ownership across each subsystem.">Ekibimiz 2026 kuruluş yapısıyla kendi uzmanlık alanlarına odaklanan birimlerden oluşur; her ekip üyesi kendi alt sisteminin tasarım ve doğrulamasından sorumludur.</p>
+            <p class="lead" style="margin:0;" data-tr="Ekibimiz 2026 kuruluş yapısıyla birimlere ayrılır; her birimde görev alan üyeler için ayrı kartlarda isim ve ünvan bilgileri yer alır." data-en="Organized across units from our 2026 foundation, each member has a dedicated card for name and title.">Ekibimiz 2026 kuruluş yapısıyla birimlere ayrılır; her birimde görev alan üyeler için ayrı kartlarda isim ve ünvan bilgileri yer alır.</p>
           </div>
 
           <div class="team-photo-box reveal reveal-delay-1" role="img" aria-label="SAÜ Pars Racing ekip üyeleri"></div>
 
-          <div class="team-units-grid">
-            <div class="team-unit-card reveal">
-              <div class="team-unit-code">UNIT 01</div>
-              <h3 class="team-unit-title">Vehicle Dynamics</h3>
-              <p class="team-unit-desc" data-tr="Süspansiyon geometrisi, ağırlık transferi, direksiyon tepkisi ve viraj dengesi üzerine çalışan ekip üyeleri." data-en="Team members focused on suspension kinematics, weight transfer, steering response, and cornering balance.">Süspansiyon geometrisi, ağırlık transferi, direksiyon tepkisi ve viraj dengesi üzerine çalışan ekip üyeleri.</p>
+          <!-- VEHICLE DYNAMICS (6 KİŞİ KUTUCUĞU) -->
+          <div class="unit-group reveal">
+            <div class="unit-group-head">
+              <h3 class="unit-group-title">Vehicle Dynamics</h3>
+              <span class="unit-group-count">06 ÜYE KUTUSU</span>
             </div>
-            <div class="team-unit-card reveal reveal-delay-1">
-              <div class="team-unit-code">UNIT 02</div>
-              <h3 class="team-unit-title">Aerodynamics</h3>
-              <p class="team-unit-desc" data-tr="CFD analizleri, kanat tasarımları, hava yönlendirme ve soğutma kanalları üzerinde çalışan ekip üyeleri." data-en="Team members working on CFD simulations, wing elements, airflow management, and cooling ducts.">CFD analizleri, kanat tasarımları, hava yönlendirme ve soğutma kanalları üzerinde çalışan ekip üyeleri.</p>
+            <div class="members-grid">
+              <div class="member-card">
+                <div class="member-avatar-slot">VD-01</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">VD-02</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">VD-03</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">VD-04</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">VD-05</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">VD-06</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Vehicle Dynamics" data-en="Title · Vehicle Dynamics">Ünvan · Vehicle Dynamics</div>
+              </div>
             </div>
-            <div class="team-unit-card reveal reveal-delay-2">
-              <div class="team-unit-code">UNIT 03</div>
-              <h3 class="team-unit-title">Chassis &amp; Ergonomics</h3>
-              <p class="team-unit-desc" data-tr="Şasi yapısı, güvenlik hücreleri, pedal kutusu, koltuk ve sürücü ergonomisi üzerinde çalışan ekip üyeleri." data-en="Team members developing chassis structure, safety cells, pedal box, seating, and driver ergonomics.">Şasi yapısı, güvenlik hücreleri, pedal kutusu, koltuk ve sürücü ergonomisi üzerinde çalışan ekip üyeleri.</p>
+          </div>
+
+          <!-- AERODYNAMICS -->
+          <div class="unit-group reveal">
+            <div class="unit-group-head">
+              <h3 class="unit-group-title">Aerodynamics</h3>
+              <span class="unit-group-count">04 ÜYE KUTUSU</span>
             </div>
-            <div class="team-unit-card reveal">
-              <div class="team-unit-code">UNIT 04</div>
-              <h3 class="team-unit-title">Powertrain</h3>
-              <p class="team-unit-desc" data-tr="Motor entegrasyonu, emme manifoldu, yağlama/soğutma ve aktarma sistemleri üzerinde çalışan ekip üyeleri." data-en="Team members focused on engine integration, intake design, lubrication/cooling, and drivetrain systems.">Motor entegrasyonu, emme manifoldu, yağlama/soğutma ve aktarma sistemleri üzerinde çalışan ekip üyeleri.</p>
+            <div class="members-grid">
+              <div class="member-card">
+                <div class="member-avatar-slot">AE-01</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Aerodynamics" data-en="Title · Aerodynamics">Ünvan · Aerodynamics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">AE-02</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Aerodynamics" data-en="Title · Aerodynamics">Ünvan · Aerodynamics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">AE-03</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Aerodynamics" data-en="Title · Aerodynamics">Ünvan · Aerodynamics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">AE-04</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Aerodynamics" data-en="Title · Aerodynamics">Ünvan · Aerodynamics</div>
+              </div>
             </div>
-            <div class="team-unit-card reveal reveal-delay-1">
-              <div class="team-unit-code">UNIT 05</div>
-              <h3 class="team-unit-title">Electronics &amp; Data</h3>
-              <p class="team-unit-desc" data-tr="ECU yapılandırması, sensör ağları, güvenlik devreleri ve telemetri altyapısı üzerinde çalışan ekip üyeleri." data-en="Team members handling ECU configuration, sensor networks, safety circuits, and data acquisition.">ECU yapılandırması, sensör ağları, güvenlik devreleri ve telemetri altyapısı üzerinde çalışan ekip üyeleri.</p>
+          </div>
+
+          <!-- CHASSIS & ERGONOMICS -->
+          <div class="unit-group reveal">
+            <div class="unit-group-head">
+              <h3 class="unit-group-title">Chassis &amp; Ergonomics</h3>
+              <span class="unit-group-count">04 ÜYE KUTUSU</span>
             </div>
-            <div class="team-unit-card reveal reveal-delay-2">
-              <div class="team-unit-code">UNIT 06</div>
-              <h3 class="team-unit-title">Operations &amp; Sponsorships</h3>
-              <p class="team-unit-desc" data-tr="Maliyet/iş planı sunumları, sponsor ilişkileri, satın alma ve etkinlik koordinasyonunda görev alan ekip üyeleri." data-en="Team members leading cost and business presentations, partner relations, procurement, and operations.">Maliyet/iş planı sunumları, sponsor ilişkileri, satın alma ve etkinlik koordinasyonunda görev alan ekip üyeleri.</p>
+            <div class="members-grid">
+              <div class="member-card">
+                <div class="member-avatar-slot">CH-01</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">CH-02</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">CH-03</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">CH-04</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- POWERTRAIN -->
+          <div class="unit-group reveal">
+            <div class="unit-group-head">
+              <h3 class="unit-group-title">Powertrain</h3>
+              <span class="unit-group-count">04 ÜYE KUTUSU</span>
+            </div>
+            <div class="members-grid">
+              <div class="member-card">
+                <div class="member-avatar-slot">PT-01</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Powertrain" data-en="Title · Powertrain">Ünvan · Powertrain</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">PT-02</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Powertrain" data-en="Title · Powertrain">Ünvan · Powertrain</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">PT-03</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Powertrain" data-en="Title · Powertrain">Ünvan · Powertrain</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">PT-04</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Powertrain" data-en="Title · Powertrain">Ünvan · Powertrain</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ELECTRONICS & DATA -->
+          <div class="unit-group reveal">
+            <div class="unit-group-head">
+              <h3 class="unit-group-title">Electronics &amp; Data</h3>
+              <span class="unit-group-count">03 ÜYE KUTUSU</span>
+            </div>
+            <div class="members-grid">
+              <div class="member-card">
+                <div class="member-avatar-slot">EL-01</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">EL-02</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div>
+              </div>
+              <div class="member-card">
+                <div class="member-avatar-slot">EL-03</div>
+                <div class="member-name"></div>
+                <div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div>
+              </div>
             </div>
           </div>
         </div>
@@ -977,7 +1223,7 @@
           <div class="reveal reveal-delay-1">
             <p class="eyebrow" data-tr="Değerlerimiz" data-en="Our Values">Değerlerimiz</p>
             <p class="lead" style="color:var(--milk-deep);" data-tr="Veriye dayalı karar alma, sade ve işlevsel tasarım, disiplinli çalışma ve kalıcı bir mühendislik mirası bırakmak temel yaklaşımımızdır." data-en="Data-driven decision-making, clean and functional design, disciplined execution, and a lasting engineering legacy define how we work.">Veriye dayalı karar alma, sade ve işlevsel tasarım, disiplinli çalışma ve kalıcı bir mühendislik mirası bırakmak temel yaklaşımımızdır.</p>
-            <button class="link-underline" style="color:var(--milk);" onclick="openPage('engineering')" data-tr="Mühendislik Birimlerini Gör" data-en="Explore Engineering">Mühendislik Birimlerini Gör</button>
+            <button class="link-underline" style="color:var(--milk);" onclick="openPage('join')" data-tr="Takıma Katıl" data-en="Join the Team">Takıma Katıl</button>
           </div>
         </div>
       </section>
@@ -1108,45 +1354,7 @@
       </section>
     </div>
 
-    <!-- SAYFA 3: MÜHENDİSLİK -->
-    <div class="page-view" id="page-engineering">
-      <section class="section">
-        <div class="wrap">
-          <p class="eyebrow reveal" data-tr="Mühendislik Birimleri" data-en="Engineering Divisions">Mühendislik Birimleri</p>
-          <h2 class="reveal reveal-delay-1" data-tr="Alt sistemler ve<br>mühendislik <em>disiplini.</em>" data-en="Subsystems and<br>engineering <em>discipline.</em>">Alt sistemler ve<br>mühendislik <em>disiplini.</em></h2>
-
-          <div class="index-list">
-            <div class="index-row reveal">
-              <div class="index-num">01</div>
-              <div class="index-title" data-tr="Şasi Ergonomi" data-en="Chassis & Ergonomics">Şasi Ergonomi</div>
-              <p class="index-desc" data-tr="Borulu veya monokok şasi mimarisi, kural uyumlu güvenlik hücreleri ve farklı boylardaki sürücüler için pedal kutusu, koltuk ve görüş açısı ergonomisi." data-en="Chassis architecture, regulation-compliant safety structures, and driver ergonomics covering pedal box, seating, and visibility.">Borulu veya monokok şasi mimarisi, kural uyumlu güvenlik hücreleri ve farklı boylardaki sürücüler için pedal kutusu, koltuk ve görüş açısı ergonomisi.</p>
-            </div>
-            <div class="index-row reveal reveal-delay-1">
-              <div class="index-num">02</div>
-              <div class="index-title" data-tr="Araç Dinamiği" data-en="Vehicle Dynamics">Araç Dinamiği</div>
-              <p class="index-desc" data-tr="Süspansiyon kinematiği, ağırlık transferi, direksiyon geometrisi, lastik davranış analizi ve viraj dengesi optimizasyonu." data-en="Suspension kinematics, load transfer, steering geometry, tire behavior modeling, and cornering balance optimization.">Süspansiyon kinematiği, ağırlık transferi, direksiyon geometrisi, lastik davranış analizi ve viraj dengesi optimizasyonu.</p>
-            </div>
-            <div class="index-row reveal reveal-delay-2">
-              <div class="index-num">03</div>
-              <div class="index-title" data-tr="Aerodinamik" data-en="Aerodynamics">Aerodinamik</div>
-              <p class="index-desc" data-tr="CFD simülasyonlarıyla geliştirilen kanat paketleri, taban altı/difüzör çözümleri ve radyatör soğutma kanalları." data-en="CFD-developed aero packages, underbody flow management, and cooling duct optimization.">CFD simülasyonlarıyla geliştirilen kanat paketleri, taban altı/difüzör çözümleri ve radyatör soğutma kanalları.</p>
-            </div>
-            <div class="index-row reveal reveal-delay-3">
-              <div class="index-num">04</div>
-              <div class="index-title" data-tr="Güç Aktarma" data-en="Powertrain">Güç Aktarma</div>
-              <p class="index-desc" data-tr="Kural kısıtlarına uygun emme sistemi, yağlama ve soğutma çözümleri ile aktarma organlarının uyumlu çalışması." data-en="Regulation-compliant intake design, lubrication and cooling integration, and drivetrain reliability.">Kural kısıtlarına uygun emme sistemi, yağlama ve soğutma çözümleri ile aktarma organlarının uyumlu çalışması.</p>
-            </div>
-            <div class="index-row reveal reveal-delay-3">
-              <div class="index-num">05</div>
-              <div class="index-title" data-tr="Elektronik & Veri" data-en="Electronics & Data">Elektronik & Veri</div>
-              <p class="index-desc" data-tr="Motor kontrol ünitesi (ECU) yönetimi, güvenlik devreleri, sensör entegrasyonu ve veri toplama altyapısı." data-en="ECU management, safety interlock systems, sensor integration, and data acquisition.">Motor kontrol ünitesi (ECU) yönetimi, güvenlik devreleri, sensör entegrasyonu ve veri toplama altyapısı.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- SAYFA 4: ARAMIZA KATIL -->
+    <!-- SAYFA 3: ARAMIZA KATIL -->
     <div class="page-view" id="page-join">
       <section class="section">
         <div class="wrap two-col">
@@ -1163,7 +1371,7 @@
       </section>
     </div>
 
-    <!-- SAYFA 5: SPONSORLUK -->
+    <!-- SAYFA 4: SPONSORLUK -->
     <div class="page-view" id="page-sponsorship">
       <section class="section">
         <div class="wrap two-col">
@@ -1171,14 +1379,6 @@
             <p class="eyebrow" data-tr="Sponsorluk & İş Birliği" data-en="Sponsorship & Partnerships">Sponsorluk & İş Birliği</p>
             <h2 data-tr="Bu yolculuğa<br><em>ortak</em> olun." data-en="Fuel our<br><em>journey.</em>">Bu yolculuğa<br><em>ortak</em> olun.</h2>
             <p class="lead" style="margin-top:20px;" data-tr="2026 yılında kurulan Formula Student takımımıza malzeme, üretim, yazılım veya maddi destek sağlayarak mühendislik eğitimine ve yarış aracımızın gelişimine doğrudan katkı sunabilirsiniz." data-en="Support our Formula Student team founded in 2026 through materials, manufacturing, software, or funding, and help bring our race car to the track.">2026 yılında kurulan Formula Student takımımıza malzeme, üretim, yazılım veya maddi destek sağlayarak mühendislik eğitimine ve yarış aracımızın gelişimine doğrudan katkı sunabilirsiniz.</p>
-
-            <div class="sponsors-board">
-              <div class="sponsors-board-head">
-                <span data-tr="Sponsorlar Listesi" data-en="Partners & Sponsors">Sponsorlar Listesi</span>
-                <span>2026</span>
-              </div>
-              <p class="gold-whisper" data-tr="hmmm. şu anlık burası boş — buraya adını <span class='gold-letters'>altın harflerle</span> yazdıran ilk kişi siz olmak ister miydiniz?" data-en="hmmm. this space is empty for now — would you like to be the first to have your name written here in <span class='gold-letters'>gold letters</span>?">hmmm. şu anlık burası boş — buraya adını <span class="gold-letters">altın harflerle</span> yazdıran ilk kişi siz olmak ister miydiniz?</p>
-            </div>
           </div>
 
           <form id="contactForm" class="reveal reveal-delay-1">
@@ -1191,8 +1391,59 @@
           </form>
         </div>
       </section>
+
+      <!-- SPONSORLAR LİSTESİ (AYRI BÜYÜK BAŞLIK + KUTUCUKLAR ÜSTÜNDE YAZI) -->
+      <section class="sponsors-list-section" id="sponsors-list">
+        <div class="wrap">
+          <p class="eyebrow reveal" data-tr="2026 Sezonu" data-en="2026 Season">2026 Sezonu</p>
+          <h2 class="sponsors-big-heading reveal reveal-delay-1" data-tr="Sponsorlar <em>Listesi.</em>" data-en="Sponsors <em>List.</em>">Sponsorlar <em>Listesi.</em></h2>
+
+          <div class="sponsors-overlay-wrap reveal reveal-delay-2">
+            <div class="sponsor-cards-grid" aria-hidden="true">
+              <div class="sponsor-slot-box">SLOT 01</div>
+              <div class="sponsor-slot-box">SLOT 02</div>
+              <div class="sponsor-slot-box">SLOT 03</div>
+              <div class="sponsor-slot-box">SLOT 04</div>
+              <div class="sponsor-slot-box">SLOT 05</div>
+              <div class="sponsor-slot-box">SLOT 06</div>
+              <div class="sponsor-slot-box">SLOT 07</div>
+              <div class="sponsor-slot-box">SLOT 08</div>
+            </div>
+
+            <div class="sponsors-overlay-banner">
+              <div class="sponsors-overlay-card">
+                <p class="gold-whisper" data-tr="hmmm. şu anlık burası boş — buraya adını <span class='gold-letters'>altın harflerle</span> yazdıran ilk kişi siz olmak ister miydiniz?" data-en="hmmm. this space is empty for now — would you like to be the first to have your name written here in <span class='gold-letters'>gold letters</span>?">hmmm. şu anlık burası boş — buraya adını <span class="gold-letters">altın harflerle</span> yazdıran ilk kişi siz olmak ister miydiniz?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
+
+  <!-- ALT TARAFTA KAYDIRMA İLE İLERLEYEN PİKSEL FORMULA STUDENT ARACI -->
+  <div class="bottom-pixel-rail" aria-hidden="true">
+    <div class="wrap">
+      <div class="pixel-track-bar">
+        <div class="pixel-track-base"></div>
+        <div class="pixel-track-gold" id="pixelTrackGold"></div>
+        <div class="pixel-car-runner" id="pixelCarRunner">
+          <svg class="pixel-car-svg" viewBox="0 0 17 8" shape-rendering="crispEdges">
+            <rect x="0" y="1" width="2" height="5" fill="#141517"/>
+            <rect x="0" y="1" width="2" height="1" fill="#c5a059"/>
+            <rect x="2" y="3" width="9" height="3" fill="#141517"/>
+            <rect x="11" y="4" width="4" height="2" fill="#141517"/>
+            <rect x="15" y="4" width="2" height="1" fill="#c5a059"/>
+            <rect x="5" y="3" width="4" height="1" fill="#c5a059"/>
+            <rect x="7" y="1" width="3" height="2" fill="#fbf9f5"/>
+            <rect x="8" y="2" width="2" height="1" fill="#141517"/>
+            <rect x="3" y="6" width="3" height="2" fill="#141517"/>
+            <rect x="12" y="6" width="3" height="2" fill="#141517"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <div class="wrap footer-inner">
@@ -1240,7 +1491,7 @@
       });
     }
 
-    // PIXEL FORMULA CAR SCROLL PROGRESS + GOLD TRAIL
+    // BOTTOM PIXEL FORMULA CAR SCROLL PROGRESS + GOLD TRAIL
     const pixelTrackGold = document.getElementById('pixelTrackGold');
     const pixelCarRunner = document.getElementById('pixelCarRunner');
 
