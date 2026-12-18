@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <link rel="icon" type="image/jpeg" href="logo.jpg.jpg">
-<link rel="apple-touch-icon" href="logo.jpg.jpg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Pars Otomotiv Teknolojileri Topluluğu (SAÜ Pars Racing) — 2026 yılında Sakarya Üniversitesi bünyesinde kurulan Formula Student takımı.">
   <meta name="theme-color" content="#fbf9f5">
   <title>Pars Otomotiv Teknolojileri Topluluğu · SAÜ Pars Racing</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg.jpg">
+  <link rel="apple-touch-icon" href="logo.jpg.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -423,7 +423,7 @@
 
     /* HERO */
     .hero {
-      padding: 72px 0 68px;
+      padding: 72px 0 64px;
       text-align: center;
     }
     .hero-kicker {
@@ -482,23 +482,23 @@
       z-index: 1;
     }
 
-    /* TILTED NEWS-STYLE MARQUEE STRIP STARTING RIGHT OVER BOTTOM OF PHOTO */
+    /* TILTED NEWS-STYLE MARQUEE STRIP — FULL BLEED WITHOUT SIDE CUTOFF */
     .tilted-ticker-clip {
       position: relative;
       z-index: 6;
-      width: 100%;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
       margin-top: -46px;
-      padding: 18px 0 12px;
+      padding: 28px 0 18px;
       overflow: hidden;
-      pointer-events: auto;
     }
     .tilted-ticker-strip {
-      width: 106%;
-      margin-left: -3%;
-      transform: rotate(-1.7deg);
+      width: 124%;
+      margin-left: -12%;
+      transform: rotate(-1.6deg);
       background: #141518;
-      border-top: 1px solid rgba(197, 160, 89, 0.5);
-      border-bottom: 1px solid rgba(197, 160, 89, 0.5);
+      border-top: 1px solid rgba(197, 160, 89, 0.55);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.55);
       padding: 13px 0;
       overflow: hidden;
       box-shadow: 0 10px 24px rgba(20, 21, 23, 0.22);
@@ -702,102 +702,6 @@
       line-height: 1.75;
       color: var(--muted);
       margin: 0;
-    }
-
-    /* TEAM MEMBERS IN ABOUT (4-COLUMN PORTRAIT CARDS LIKE REFERENCE) */
-    .team-section {
-      padding: 96px 0;
-      background: var(--milk-deep);
-      border-top: 1px solid var(--line);
-    }
-    .team-header-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 7vw;
-      align-items: end;
-      margin-bottom: 52px;
-    }
-    .unit-group {
-      margin-bottom: 56px;
-    }
-    .unit-group:last-child { margin-bottom: 0; }
-    .unit-group-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 24px;
-    }
-    .unit-group-title {
-      font-family: "Cormorant Garamond", serif;
-      font-size: clamp(28px, 3vw, 38px);
-      font-weight: 500;
-      color: var(--charcoal);
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .unit-group-title::before {
-      content: "";
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--gold);
-      display: inline-block;
-    }
-    .unit-group-count {
-      font-size: 10.5px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-    }
-    .members-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px 22px;
-    }
-    .member-card {
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.25s ease;
-    }
-    .member-card:hover {
-      transform: translateY(-3px);
-    }
-    .member-photo-box {
-      width: 100%;
-      aspect-ratio: 4 / 4.3;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--milk) url("teammember.jpeg") center top/cover;
-      margin-bottom: 12px;
-      transition: border-color 0.25s ease;
-    }
-    .member-card:hover .member-photo-box {
-      border-color: var(--gold);
-    }
-    .member-name {
-      font-family: var(--body-font);
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--charcoal);
-      line-height: 1.35;
-      min-height: 19px;
-    }
-    .member-name:empty::before {
-      content: attr(data-placeholder);
-      color: var(--muted);
-      font-style: italic;
-      font-weight: 400;
-    }
-    .member-role {
-      margin-top: 2px;
-      font-size: 12.5px;
-      font-weight: 400;
-      color: var(--muted);
-      line-height: 1.45;
     }
 
     /* FORMULA STUDENT ETAPLAR */
@@ -1014,6 +918,102 @@
       animation: dashMove 2.2s linear infinite;
     }
 
+    /* TEAM MEMBERS IN ABOUT (4-COLUMN PORTRAIT CARDS LIKE REFERENCE) */
+    .team-section {
+      padding: 96px 0;
+      background: var(--milk-deep);
+      border-top: 1px solid var(--line);
+    }
+    .team-header-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 7vw;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+    .unit-group {
+      margin-bottom: 56px;
+    }
+    .unit-group:last-child { margin-bottom: 0; }
+    .unit-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .unit-group-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 500;
+      color: var(--charcoal);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .unit-group-title::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+    .unit-group-count {
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px 22px;
+    }
+    .member-card {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+    .member-card:hover {
+      transform: translateY(-3px);
+    }
+    .member-photo-box {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      background: var(--milk) url("teammember.jpeg") center top/cover;
+      margin-bottom: 12px;
+      transition: border-color 0.25s ease;
+    }
+    .member-card:hover .member-photo-box {
+      border-color: var(--gold);
+    }
+    .member-name {
+      font-family: var(--body-font);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+      line-height: 1.35;
+      min-height: 19px;
+    }
+    .member-name:empty::before {
+      content: attr(data-placeholder);
+      color: var(--muted);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .member-role {
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     /* SPONSOR LIST SECTION (BIG HEADING + OVERLAID MESSAGE ON BOXES) */
     .sponsors-list-section {
       padding: 88px 0 104px;
@@ -1224,6 +1224,7 @@
       .hero { padding: 56px 0 48px; }
       .hero-media { aspect-ratio: 4 / 3; min-height: 250px; }
       .tilted-ticker-clip { margin-top: -36px; }
+      .tilted-ticker-strip { width: 140%; margin-left: -20%; }
       .section, .charcoal-band, .fs-section, .team-section, .subsystems-box, .sponsors-list-section { padding: 72px 0; }
       .two-col, .index-row, .team-header-grid, .members-grid, .sponsor-cards-grid {
         grid-template-columns: 1fr;
@@ -1446,7 +1447,7 @@
       </section>
     </div>
 
-    <!-- SAYFA 2: HAKKIMIZDA + MÜHENDİSLİK BİRİMLERİ + TEAM MEMBERS + ETAPLAR -->
+    <!-- SAYFA 2: HAKKIMIZDA + BİRİMLER + VISION + ETAPLAR (ÜSTTE) + TEAM MEMBERS (ALTTA) -->
     <div class="page-view" id="page-about">
       <section class="section">
         <div class="wrap two-col">
@@ -1492,6 +1493,147 @@
               <div class="index-num">05</div>
               <div class="index-title" data-tr="Elektronik & Veri" data-en="Electronics & Data">Elektronik & Veri</div>
               <p class="index-desc" data-tr="Motor kontrol ünitesi (ECU) yönetimi, güvenlik devreleri, sensör entegrasyonu ve veri toplama altyapısı." data-en="ECU management, safety interlock systems, sensor integration, and data acquisition.">Motor kontrol ünitesi (ECU) yönetimi, güvenlik devreleri, sensör entegrasyonu ve veri toplama altyapısı.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORMULA STUDENT VISIONU (TEAM MEMBERS ÜSTÜNDE) -->
+      <section class="charcoal-band">
+        <div class="wrap two-col">
+          <div class="fs-box reveal">
+            <h3 data-tr="Formula Student Vizyonu" data-en="Formula Student Vision">Formula Student Vizyonu</h3>
+            <p data-tr="Formula Student, öğrencilere bir aracı yalnızca hızlandırmayı değil; kurallara bağlı kalmayı, bütçe ve zaman yönetimini, teknik dokümantasyonu ve takım içi şeffaflığı öğretir." data-en="Formula Student teaches students more than speed—it demands regulatory discipline, cost and schedule control, engineering documentation, and team transparency.">Formula Student, öğrencilere bir aracı yalnızca hızlandırmayı değil; kurallara bağlı kalmayı, bütçe ve zaman yönetimini, teknik dokümantasyonu ve takım içi şeffaflığı öğretir.</p>
+            <p data-tr="Pars Otomotiv Teknolojileri Topluluğu olarak sıfırdan kurduğumuz bu yapıda her üyenin tasarım ve üretim sürecinde aktif rol almasını önemsiyoruz." data-en="Within Pars Automotive Technologies Society, every member takes active ownership across design and manufacturing.">Pars Otomotiv Teknolojileri Topluluğu olarak sıfırdan kurduğumuz bu yapıda her üyenin tasarım ve üretim sürecinde aktif rol almasını önemsiyoruz.</p>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <p class="eyebrow" data-tr="Değerlerimiz" data-en="Our Values">Değerlerimiz</p>
+            <p class="lead" style="color:#f1eee7;" data-tr="Veriye dayalı karar alma, sade ve işlevsel tasarım, disiplinli çalışma ve kalıcı bir mühendislik mirası bırakmak temel yaklaşımımızdır." data-en="Data-driven decision-making, clean and functional design, disciplined execution, and a lasting engineering legacy define how we work.">Veriye dayalı karar alma, sade ve işlevsel tasarım, disiplinli çalışma ve kalıcı bir mühendislik mirası bırakmak temel yaklaşımımızdır.</p>
+            <button class="link-underline" style="color:#fbf9f5;" onclick="openPage('join')" data-tr="Takıma Katıl" data-en="Join the Team">Takıma Katıl</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BİR YARIŞTAN DAHA FAZLASI — FORMULA STUDENT ETAPLARI (TEAM MEMBERS ÜSTÜNDE) -->
+      <section class="fs-section" id="formula-student-events">
+        <div class="wrap fs-grid">
+          <div class="fs-left reveal">
+            <p class="fs-eyebrow" data-tr="03 / Formula Student" data-en="03 / Formula Student">03 / Formula Student</p>
+            <h2 data-tr="Bir yarıştan<br><em>daha fazlası.</em>" data-en="More than<br><em>a race.</em>">Bir yarıştan<br><em>daha fazlası.</em></h2>
+            <p class="fs-intro" data-tr="Üniversite takımlarının kendi yarış araçlarını tasarlayıp ürettiği uluslararası mühendislik organizasyonu. Başarı; yalnızca pist süresinden değil, tasarım, maliyet, iş planı ve dinamik etapların toplamından doğar." data-en="An international engineering competition where university teams design and build their own race cars. Success comes from the combined score of design, cost, business plan, and dynamic events—not lap times alone.">
+              Üniversite takımlarının kendi yarış araçlarını tasarlayıp ürettiği uluslararası mühendislik organizasyonu. Başarı; yalnızca pist süresinden değil, tasarım, maliyet, iş planı ve dinamik etapların toplamından doğar.
+            </p>
+
+            <div class="stage-card">
+              <div class="stage-top">
+                <span id="stageCategory">Statik Etap</span>
+                <span class="stage-pill" id="stageCode">01 / DESIGN</span>
+              </div>
+              <div class="anim-box" id="animBox" aria-live="polite"></div>
+              <div class="stage-caption">
+                <div class="stage-title" id="stageTitle">Engineering Design</div>
+                <p class="stage-desc" id="stageDesc">Tasarım kararları, analizler ve teknik çözümler jüri karşısında savunulur.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="fs-right reveal reveal-delay-1">
+            <div class="group-label">
+              <span data-tr="Statik Etaplar" data-en="Static Events">Statik Etaplar</span>
+              <span>03</span>
+            </div>
+
+            <div class="event-item active" data-key="design">
+              <button class="event-trigger" type="button" aria-expanded="true">
+                <span class="event-idx">01</span>
+                <span class="event-name">Engineering Design</span>
+                <span class="event-sign">+</span>
+              </button>
+              <div class="event-panel"><div class="event-panel-inner">
+                <div class="event-body" data-tr="Tasarım kararları, CAD/CAE analizleri ve mühendislik gerekçeleri teknik jüri önünde savunulur." data-en="Design choices, CAD/CAE analyses, and engineering justifications are defended before a technical judging panel.">Tasarım kararları, CAD/CAE analizleri ve mühendislik gerekçeleri teknik jüri önünde savunulur.</div>
+              </div></div>
+            </div>
+
+            <div class="event-item" data-key="cost">
+              <button class="event-trigger" type="button" aria-expanded="false">
+                <span class="event-idx">02</span>
+                <span class="event-name">Cost &amp; Manufacturing</span>
+                <span class="event-sign">+</span>
+              </button>
+              <div class="event-panel"><div class="event-panel-inner">
+                <div class="event-body" data-tr="Araçtaki her parçanın üretim yöntemi, malzeme maliyeti ve işçilik hesabı gerçekçi biçimde raporlanır." data-en="Manufacturing methods, material costs, and assembly time for every component on the car are reported accurately.">Araçtaki her parçanın üretim yöntemi, malzeme maliyeti ve işçilik hesabı gerçekçi biçimde raporlanır.</div>
+              </div></div>
+            </div>
+
+            <div class="event-item" data-key="business">
+              <button class="event-trigger" type="button" aria-expanded="false">
+                <span class="event-idx">03</span>
+                <span class="event-name">Business Plan Presentation</span>
+                <span class="event-sign">+</span>
+              </button>
+              <div class="event-panel"><div class="event-panel-inner">
+                <div class="event-body" data-tr="Projenin ticari, üretim ve ölçeklenebilirlik modeli yatırımcı/jüri sunumuyla aktarılır." data-en="The commercial, manufacturing, and scalability case is presented to a mock investor and judging panel.">Projenin ticari, üretim ve ölçeklenebilirlik modeli yatırımcı/jüri sunumuyla aktarılır.</div>
+              </div></div>
+            </div>
+
+            <div class="group-label">
+              <span data-tr="Dinamik Etaplar" data-en="Dynamic Events">Dinamik Etaplar</span>
+              <span>05</span>
+            </div>
+
+            <div class="event-item" data-key="acceleration">
+              <button class="event-trigger" type="button" aria-expanded="false">
+                <span class="event-idx">04</span>
+                <span class="event-name">Acceleration</span>
+                <span class="event-sign">+</span>
+              </button>
+              <div class="event-panel"><div class="event-panel-inner">
+                <div class="event-body" data-tr="Aracın düz çizgideki kalkış ve ivmelenme performansı (genelde 75 m) ölçülür." data-en="Straight-line launch and acceleration performance (typically over 75 m) from a standstill is measured.">Aracın düz çizgideki kalkış ve ivmelenme performansı (genelde 75 m) ölçülür.</div>
+              </div></div>
+            </div>
+
+            <div class="event-item" data-key="skidpad">
+              <button class="event-trigger" type="button" aria-expanded="false">
+                <span class="event-idx">05</span>
+                <span class="event-name">Skidpad</span>
+                <span class="event-sign">+</span>
+              </button>
+              <div class="event-panel"><div class="event-panel-inner">
+                <div class="event-body" data-tr="Sekiz (figure-8) parkurunda yanal tutunma ve viraj dengesi sınanır." data-en="Lateral grip and cornering balance are tested on a figure-eight circuit.">Sekiz (figure-8) parkurunda yanal tutunma ve viraj dengesi sınanır.</div>
+              </div></div>
+            </div>
+
+            <div class="event-item" data-key="autocross">
+              <button class="event-trigger" type="button" aria-expanded="false">
+                <span class="event-idx">06</span>
+                <span class="event-name">Autocross</span>
+                <span class="event-sign">+</span>
+              </button>
+              <div class="event-panel"><div class="event-panel-inner">
+                <div class="event-body" data-tr="Teknik ve virajlı parkurda zamana karşı tek tur performansı değerlendirilir." data-en="Single-lap timed performance is evaluated on a tight, technical handling track.">Teknik ve virajlı parkurda zamana karşı tek tur performansı değerlendirilir.</div>
+              </div></div>
+            </div>
+
+            <div class="event-item" data-key="endurance">
+              <button class="event-trigger" type="button" aria-expanded="false">
+                <span class="event-idx">07</span>
+                <span class="event-name">Endurance</span>
+                <span class="event-sign">+</span>
+              </button>
+              <div class="event-panel"><div class="event-panel-inner">
+                <div class="event-body" data-tr="Yaklaşık 22 km'lik sürüşte dayanıklılık, sürücü değişimi ve sistem güvenilirliği birlikte test edilir." data-en="Durability, driver change, and system reliability are tested across an ~22 km stint.">Yaklaşık 22 km'lik sürüşte dayanıklılık, sürücü değişimi ve sistem güvenilirliği birlikte test edilir.</div>
+              </div></div>
+            </div>
+
+            <div class="event-item" data-key="efficiency">
+              <button class="event-trigger" type="button" aria-expanded="false">
+                <span class="event-idx">08</span>
+                <span class="event-name">Efficiency</span>
+                <span class="event-sign">+</span>
+              </button>
+              <div class="event-panel"><div class="event-panel-inner">
+                <div class="event-body" data-tr="Dayanıklılık sürüşündeki enerji/yakıt tüketimi ile tur süresi arasındaki verimlilik ölçülür." data-en="Energy or fuel consumption relative to lap time during endurance is scored for efficiency.">Dayanıklılık sürüşündeki enerji/yakıt tüketimi ile tur süresi arasındaki verimlilik ölçülür.</div>
+              </div></div>
             </div>
           </div>
         </div>
@@ -1669,146 +1811,6 @@
           </div>
         </div>
       </section>
-
-      <section class="charcoal-band">
-        <div class="wrap two-col">
-          <div class="fs-box reveal">
-            <h3 data-tr="Formula Student Vizyonu" data-en="Formula Student Vision">Formula Student Vizyonu</h3>
-            <p data-tr="Formula Student, öğrencilere bir aracı yalnızca hızlandırmayı değil; kurallara bağlı kalmayı, bütçe ve zaman yönetimini, teknik dokümantasyonu ve takım içi şeffaflığı öğretir." data-en="Formula Student teaches students more than speed—it demands regulatory discipline, cost and schedule control, engineering documentation, and team transparency.">Formula Student, öğrencilere bir aracı yalnızca hızlandırmayı değil; kurallara bağlı kalmayı, bütçe ve zaman yönetimini, teknik dokümantasyonu ve takım içi şeffaflığı öğretir.</p>
-            <p data-tr="Pars Otomotiv Teknolojileri Topluluğu olarak sıfırdan kurduğumuz bu yapıda her üyenin tasarım ve üretim sürecinde aktif rol almasını önemsiyoruz." data-en="Within Pars Automotive Technologies Society, every member takes active ownership across design and manufacturing.">Pars Otomotiv Teknolojileri Topluluğu olarak sıfırdan kurduğumuz bu yapıda her üyenin tasarım ve üretim sürecinde aktif rol almasını önemsiyoruz.</p>
-          </div>
-          <div class="reveal reveal-delay-1">
-            <p class="eyebrow" data-tr="Değerlerimiz" data-en="Our Values">Değerlerimiz</p>
-            <p class="lead" style="color:#f1eee7;" data-tr="Veriye dayalı karar alma, sade ve işlevsel tasarım, disiplinli çalışma ve kalıcı bir mühendislik mirası bırakmak temel yaklaşımımızdır." data-en="Data-driven decision-making, clean and functional design, disciplined execution, and a lasting engineering legacy define how we work.">Veriye dayalı karar alma, sade ve işlevsel tasarım, disiplinli çalışma ve kalıcı bir mühendislik mirası bırakmak temel yaklaşımımızdır.</p>
-            <button class="link-underline" style="color:#fbf9f5;" onclick="openPage('join')" data-tr="Takıma Katıl" data-en="Join the Team">Takıma Katıl</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- FORMULA STUDENT ETAPLARI -->
-      <section class="fs-section" id="formula-student-events">
-        <div class="wrap fs-grid">
-          <div class="fs-left reveal">
-            <p class="fs-eyebrow">03 / Formula Student</p>
-            <h2>Bir yarıştan<br><em>daha fazlası.</em></h2>
-            <p class="fs-intro">
-              Üniversite takımlarının kendi yarış araçlarını tasarlayıp ürettiği uluslararası mühendislik organizasyonu. Başarı; yalnızca pist süresinden değil, tasarım, maliyet, iş planı ve dinamik etapların toplamından doğar.
-            </p>
-
-            <div class="stage-card">
-              <div class="stage-top">
-                <span id="stageCategory">Statik Etap</span>
-                <span class="stage-pill" id="stageCode">01 / DESIGN</span>
-              </div>
-              <div class="anim-box" id="animBox" aria-live="polite"></div>
-              <div class="stage-caption">
-                <div class="stage-title" id="stageTitle">Engineering Design</div>
-                <p class="stage-desc" id="stageDesc">Tasarım kararları, analizler ve teknik çözümler jüri karşısında savunulur.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="fs-right reveal reveal-delay-1">
-            <div class="group-label">
-              <span>Statik Etaplar</span>
-              <span>03</span>
-            </div>
-
-            <div class="event-item active" data-key="design">
-              <button class="event-trigger" type="button" aria-expanded="true">
-                <span class="event-idx">01</span>
-                <span class="event-name">Engineering Design</span>
-                <span class="event-sign">+</span>
-              </button>
-              <div class="event-panel"><div class="event-panel-inner">
-                <div class="event-body">Tasarım kararları, CAD/CAE analizleri ve mühendislik gerekçeleri teknik jüri önünde savunulur.</div>
-              </div></div>
-            </div>
-
-            <div class="event-item" data-key="cost">
-              <button class="event-trigger" type="button" aria-expanded="false">
-                <span class="event-idx">02</span>
-                <span class="event-name">Cost &amp; Manufacturing</span>
-                <span class="event-sign">+</span>
-              </button>
-              <div class="event-panel"><div class="event-panel-inner">
-                <div class="event-body">Araçtaki her parçanın üretim yöntemi, malzeme maliyeti ve işçilik hesabı gerçekçi biçimde raporlanır.</div>
-              </div></div>
-            </div>
-
-            <div class="event-item" data-key="business">
-              <button class="event-trigger" type="button" aria-expanded="false">
-                <span class="event-idx">03</span>
-                <span class="event-name">Business Plan Presentation</span>
-                <span class="event-sign">+</span>
-              </button>
-              <div class="event-panel"><div class="event-panel-inner">
-                <div class="event-body">Projenin ticari, üretim ve ölçeklenebilirlik modeli yatırımcı/jüri sunumuyla aktarılır.</div>
-              </div></div>
-            </div>
-
-            <div class="group-label">
-              <span>Dinamik Etaplar</span>
-              <span>05</span>
-            </div>
-
-            <div class="event-item" data-key="acceleration">
-              <button class="event-trigger" type="button" aria-expanded="false">
-                <span class="event-idx">04</span>
-                <span class="event-name">Acceleration</span>
-                <span class="event-sign">+</span>
-              </button>
-              <div class="event-panel"><div class="event-panel-inner">
-                <div class="event-body">Aracın düz çizgideki kalkış ve ivmelenme performansı (genelde 75 m) ölçülür.</div>
-              </div></div>
-            </div>
-
-            <div class="event-item" data-key="skidpad">
-              <button class="event-trigger" type="button" aria-expanded="false">
-                <span class="event-idx">05</span>
-                <span class="event-name">Skidpad</span>
-                <span class="event-sign">+</span>
-              </button>
-              <div class="event-panel"><div class="event-panel-inner">
-                <div class="event-body">Sekiz (figure-8) parkurunda yanal tutunma ve viraj dengesi sınanır.</div>
-              </div></div>
-            </div>
-
-            <div class="event-item" data-key="autocross">
-              <button class="event-trigger" type="button" aria-expanded="false">
-                <span class="event-idx">06</span>
-                <span class="event-name">Autocross</span>
-                <span class="event-sign">+</span>
-              </button>
-              <div class="event-panel"><div class="event-panel-inner">
-                <div class="event-body">Teknik ve virajlı parkurda zamana karşı tek tur performansı değerlendirilir.</div>
-              </div></div>
-            </div>
-
-            <div class="event-item" data-key="endurance">
-              <button class="event-trigger" type="button" aria-expanded="false">
-                <span class="event-idx">07</span>
-                <span class="event-name">Endurance</span>
-                <span class="event-sign">+</span>
-              </button>
-              <div class="event-panel"><div class="event-panel-inner">
-                <div class="event-body">Yaklaşık 22 km'lik sürüşte dayanıklılık, sürücü değişimi ve sistem güvenilirliği birlikte test edilir.</div>
-              </div></div>
-            </div>
-
-            <div class="event-item" data-key="efficiency">
-              <button class="event-trigger" type="button" aria-expanded="false">
-                <span class="event-idx">08</span>
-                <span class="event-name">Efficiency</span>
-                <span class="event-sign">+</span>
-              </button>
-              <div class="event-panel"><div class="event-panel-inner">
-                <div class="event-body">Dayanıklılık sürüşündeki enerji/yakıt tüketimi ile tur süresi arasındaki verimlilik ölçülür.</div>
-              </div></div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
 
     <!-- SAYFA 3: ARAMIZA KATIL -->
@@ -1915,8 +1917,201 @@
   </div>
 
   <script>
+    // FORMULA STUDENT ETAPLAR (TR + EN)
+    const EVENTS = {
+      design: {
+        category: { tr: "Statik Etap", en: "Static Event" },
+        code: "01 / DESIGN",
+        title: "Engineering Design",
+        desc: {
+          tr: "Tasarım kararları, analizler ve teknik çözümler jüri karşısında savunulur.",
+          en: "Design choices, CAD/CAE analyses, and engineering justifications are defended before a technical judging panel."
+        },
+        svg: `
+          <svg viewBox="0 0 520 190">
+            <rect x="65" y="35" width="390" height="120" fill="none" stroke="#dedad2" stroke-width="1.5" />
+            <line x1="65" y1="95" x2="455" y2="95" stroke="#dedad2" stroke-dasharray="4 4" />
+            <circle cx="170" cy="95" r="34" fill="none" stroke="#c5a059" stroke-width="1.8" />
+            <circle cx="350" cy="95" r="34" fill="none" stroke="#c5a059" stroke-width="1.8" />
+            <line x1="170" y1="95" x2="350" y2="95" stroke="#c5a059" stroke-width="2.5" />
+            <circle cx="260" cy="62" r="6" fill="#c5a059">
+              <animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite" />
+            </circle>
+          </svg>
+        `
+      },
+      cost: {
+        category: { tr: "Statik Etap", en: "Static Event" },
+        code: "02 / COST",
+        title: "Cost & Manufacturing",
+        desc: {
+          tr: "Parça maliyetleri, üretim süreçleri ve montaj süreleri doğrulukla hesaplanır.",
+          en: "Manufacturing methods, material costs, and assembly time for every component on the car are reported accurately."
+        },
+        svg: `
+          <svg viewBox="0 0 520 190">
+            <line x1="90" y1="145" x2="430" y2="145" stroke="#c5a059" stroke-width="1.5" />
+            <rect x="125" y="95" width="44" height="50" fill="#8f949e">
+              <animate attributeName="height" values="20;50;35;50" dur="2.6s" repeatCount="indefinite" />
+              <animate attributeName="y" values="125;95;110;95" dur="2.6s" repeatCount="indefinite" />
+            </rect>
+            <rect x="235" y="65" width="44" height="80" fill="#a8adb8">
+              <animate attributeName="height" values="45;80;60;80" dur="2.6s" repeatCount="indefinite" />
+              <animate attributeName="y" values="100;65;85;65" dur="2.6s" repeatCount="indefinite" />
+            </rect>
+            <rect x="345" y="45" width="44" height="100" fill="#c5a059">
+              <animate attributeName="height" values="60;100;75;100" dur="2.6s" repeatCount="indefinite" />
+              <animate attributeName="y" values="85;45;70;45" dur="2.6s" repeatCount="indefinite" />
+            </rect>
+          </svg>
+        `
+      },
+      business: {
+        category: { tr: "Statik Etap", en: "Static Event" },
+        code: "03 / BUSINESS",
+        title: "Business Plan Presentation",
+        desc: {
+          tr: "Projenin iş modeli, pazar potansiyeli ve yatırım değeri sunulur.",
+          en: "The commercial, manufacturing, and scalability case is presented to a mock investor and judging panel."
+        },
+        svg: `
+          <svg viewBox="0 0 520 190">
+            <polyline points="90,135 180,105 260,115 350,65 430,45" fill="none" stroke="#c5a059" stroke-width="2.5" />
+            <circle cx="430" cy="45" r="6" fill="#e0be79">
+              <animate attributeName="r" values="5;9;5" dur="1.8s" repeatCount="indefinite" />
+            </circle>
+            <line x1="90" y1="145" x2="430" y2="145" stroke="#dedad2" stroke-width="1.5" />
+          </svg>
+        `
+      },
+      acceleration: {
+        category: { tr: "Dinamik Etap", en: "Dynamic Event" },
+        code: "04 / ACCEL",
+        title: "Acceleration",
+        desc: {
+          tr: "Düz çizgide hızlanma ve aktarma verimliliği ölçülür.",
+          en: "Straight-line launch and acceleration performance (typically over 75 m) from a standstill is measured."
+        },
+        svg: `
+          <svg viewBox="0 0 520 190">
+            <line x1="55" y1="95" x2="465" y2="95" class="track-base" />
+            <line x1="55" y1="95" x2="465" y2="95" class="track-line" />
+            <rect x="-12" y="-6" width="24" height="12" rx="3" fill="#c5a059">
+              <animateTransform attributeName="transform" type="translate" from="65 95" to="450 95" dur="1.3s" repeatCount="indefinite" />
+            </rect>
+          </svg>
+        `
+      },
+      skidpad: {
+        category: { tr: "Dinamik Etap", en: "Dynamic Event" },
+        code: "05 / SKIDPAD",
+        title: "Skidpad",
+        desc: {
+          tr: "Sekiz parkurunda yanal ivme ve viraj dengesi test edilir.",
+          en: "Lateral grip and cornering balance are tested on a figure-eight circuit."
+        },
+        svg: `
+          <svg viewBox="0 0 520 190">
+            <circle cx="195" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
+            <circle cx="325" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
+            <path id="skidPath" d="M 241 95 A 46 46 0 1 0 195 141 C 235 141, 285 49, 325 49 A 46 46 0 1 1 325 141 C 285 141, 235 49, 195 49 A 46 46 0 0 0 149 95" fill="none" stroke="#c5a059" stroke-width="1.8" stroke-dasharray="5 5" />
+            <circle r="6" fill="#e0be79">
+              <animateMotion dur="3.6s" repeatCount="indefinite">
+                <mpath href="#skidPath" />
+              </animateMotion>
+            </circle>
+          </svg>
+        `
+      },
+      autocross: {
+        category: { tr: "Dinamik Etap", en: "Dynamic Event" },
+        code: "06 / AUTOCROSS",
+        title: "Autocross",
+        desc: {
+          tr: "Teknik parkurda zamana karşı tek tur performansı ölçülür.",
+          en: "Single-lap timed performance is evaluated on a tight, technical handling track."
+        },
+        svg: `
+          <svg viewBox="0 0 520 190">
+            <path id="autoPath" d="M 80 125 Q 150 35 220 115 T 350 75 Q 410 45 440 120" fill="none" stroke="#c5a059" stroke-width="2.5" stroke-dasharray="6 5" />
+            <circle r="6" fill="#e0be79">
+              <animateMotion dur="2.6s" repeatCount="indefinite">
+                <mpath href="#autoPath" />
+              </animateMotion>
+            </circle>
+          </svg>
+        `
+      },
+      endurance: {
+        category: { tr: "Dinamik Etap", en: "Dynamic Event" },
+        code: "07 / ENDURANCE",
+        title: "Endurance",
+        desc: {
+          tr: "Uzun sürüşte dayanıklılık ve sistem sürekliliği sınanır.",
+          en: "Durability, driver change, and system reliability are tested across an ~22 km stint."
+        },
+        svg: `
+          <svg viewBox="0 0 520 190">
+            <path id="endurPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#c5a059" stroke-width="2.5" stroke-dasharray="8 6" />
+            <circle r="6" fill="#e0be79">
+              <animateMotion dur="3.6s" repeatCount="indefinite">
+                <mpath href="#endurPath" />
+              </animateMotion>
+            </circle>
+          </svg>
+        `
+      },
+      efficiency: {
+        category: { tr: "Dinamik Etap", en: "Dynamic Event" },
+        code: "08 / EFFICIENCY",
+        title: "Efficiency",
+        desc: {
+          tr: "Enerji/yakıt tüketimi ile pist performansı arasındaki denge ölçülür.",
+          en: "Energy or fuel consumption relative to lap time during endurance is scored for efficiency."
+        },
+        svg: `
+          <svg viewBox="0 0 520 190">
+            <path d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#dedad2" stroke-width="10" />
+            <path id="effPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#c5a059" stroke-width="2" />
+            <circle r="6" fill="#e0be79">
+              <animateMotion dur="4s" repeatCount="indefinite">
+                <mpath href="#effPath" />
+              </animateMotion>
+            </circle>
+          </svg>
+        `
+      }
+    };
+
+    const items = document.querySelectorAll(".event-item");
+    const stageCategory = document.getElementById("stageCategory");
+    const stageCode = document.getElementById("stageCode");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageDesc = document.getElementById("stageDesc");
+    const animBox = document.getElementById("animBox");
+
     const langButton = document.getElementById('lang');
     let language = 'tr';
+    let currentEventKey = 'design';
+
+    function selectEvent(key) {
+      const data = EVENTS[key];
+      if (!data) return;
+      currentEventKey = key;
+
+      items.forEach(item => {
+        const isActive = item.dataset.key === key;
+        item.classList.toggle("active", isActive);
+        const btn = item.querySelector(".event-trigger");
+        if (btn) btn.setAttribute("aria-expanded", String(isActive));
+      });
+
+      stageCategory.textContent = data.category[language];
+      stageCode.textContent = data.code;
+      stageTitle.textContent = data.title;
+      stageDesc.textContent = data.desc[language];
+      animBox.innerHTML = data.svg;
+    }
 
     function setLanguage(next) {
       language = next;
@@ -1928,6 +2123,7 @@
         el.dataset.placeholder = next === 'tr' ? 'Tanıtım videosundan sonra' : 'After reveal video';
       });
       langButton.textContent = next === 'tr' ? 'EN' : 'TR';
+      selectEvent(currentEventKey);
     }
     langButton.addEventListener('click', () => setLanguage(language === 'tr' ? 'en' : 'tr'));
 
@@ -2054,173 +2250,6 @@
       );
       window.location.href = `mailto:pars@parsracing.org?subject=${subject}&body=${body}`;
     });
-
-    // FORMULA STUDENT ETAPLAR
-    const EVENTS = {
-      design: {
-        category: "Statik Etap",
-        code: "01 / DESIGN",
-        title: "Engineering Design",
-        desc: "Tasarım kararları, analizler ve teknik çözümler jüri karşısında savunulur.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <rect x="65" y="35" width="390" height="120" fill="none" stroke="#dedad2" stroke-width="1.5" />
-            <line x1="65" y1="95" x2="455" y2="95" stroke="#dedad2" stroke-dasharray="4 4" />
-            <circle cx="170" cy="95" r="34" fill="none" stroke="#c5a059" stroke-width="1.8" />
-            <circle cx="350" cy="95" r="34" fill="none" stroke="#c5a059" stroke-width="1.8" />
-            <line x1="170" y1="95" x2="350" y2="95" stroke="#c5a059" stroke-width="2.5" />
-            <circle cx="260" cy="62" r="6" fill="#c5a059">
-              <animate attributeName="r" values="5;8;5" dur="2s" repeatCount="indefinite" />
-            </circle>
-          </svg>
-        `
-      },
-      cost: {
-        category: "Statik Etap",
-        code: "02 / COST",
-        title: "Cost & Manufacturing",
-        desc: "Parça maliyetleri, üretim süreçleri ve montaj süreleri doğrulukla hesaplanır.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <line x1="90" y1="145" x2="430" y2="145" stroke="#c5a059" stroke-width="1.5" />
-            <rect x="125" y="95" width="44" height="50" fill="#8f949e">
-              <animate attributeName="height" values="20;50;35;50" dur="2.6s" repeatCount="indefinite" />
-              <animate attributeName="y" values="125;95;110;95" dur="2.6s" repeatCount="indefinite" />
-            </rect>
-            <rect x="235" y="65" width="44" height="80" fill="#a8adb8">
-              <animate attributeName="height" values="45;80;60;80" dur="2.6s" repeatCount="indefinite" />
-              <animate attributeName="y" values="100;65;85;65" dur="2.6s" repeatCount="indefinite" />
-            </rect>
-            <rect x="345" y="45" width="44" height="100" fill="#c5a059">
-              <animate attributeName="height" values="60;100;75;100" dur="2.6s" repeatCount="indefinite" />
-              <animate attributeName="y" values="85;45;70;45" dur="2.6s" repeatCount="indefinite" />
-            </rect>
-          </svg>
-        `
-      },
-      business: {
-        category: "Statik Etap",
-        code: "03 / BUSINESS",
-        title: "Business Plan Presentation",
-        desc: "Projenin iş modeli, pazar potansiyeli ve yatırım değeri sunulur.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <polyline points="90,135 180,105 260,115 350,65 430,45" fill="none" stroke="#c5a059" stroke-width="2.5" />
-            <circle cx="430" cy="45" r="6" fill="#e0be79">
-              <animate attributeName="r" values="5;9;5" dur="1.8s" repeatCount="indefinite" />
-            </circle>
-            <line x1="90" y1="145" x2="430" y2="145" stroke="#dedad2" stroke-width="1.5" />
-          </svg>
-        `
-      },
-      acceleration: {
-        category: "Dinamik Etap",
-        code: "04 / ACCEL",
-        title: "Acceleration",
-        desc: "Düz çizgide hızlanma ve aktarma verimliliği ölçülür.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <line x1="55" y1="95" x2="465" y2="95" class="track-base" />
-            <line x1="55" y1="95" x2="465" y2="95" class="track-line" />
-            <rect x="-12" y="-6" width="24" height="12" rx="3" fill="#c5a059">
-              <animateTransform attributeName="transform" type="translate" from="65 95" to="450 95" dur="1.3s" repeatCount="indefinite" />
-            </rect>
-          </svg>
-        `
-      },
-      skidpad: {
-        category: "Dinamik Etap",
-        code: "05 / SKIDPAD",
-        title: "Skidpad",
-        desc: "Sekiz parkurunda yanal ivme ve viraj dengesi test edilir.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <circle cx="195" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
-            <circle cx="325" cy="95" r="46" fill="none" stroke="#dedad2" stroke-width="12" />
-            <path id="skidPath" d="M 241 95 A 46 46 0 1 0 195 141 C 235 141, 285 49, 325 49 A 46 46 0 1 1 325 141 C 285 141, 235 49, 195 49 A 46 46 0 0 0 149 95" fill="none" stroke="#c5a059" stroke-width="1.8" stroke-dasharray="5 5" />
-            <circle r="6" fill="#e0be79">
-              <animateMotion dur="3.6s" repeatCount="indefinite">
-                <mpath href="#skidPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-        `
-      },
-      autocross: {
-        category: "Dinamik Etap",
-        code: "06 / AUTOCROSS",
-        title: "Autocross",
-        desc: "Teknik parkurda zamana karşı tek tur performansı ölçülür.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <path id="autoPath" d="M 80 125 Q 150 35 220 115 T 350 75 Q 410 45 440 120" fill="none" stroke="#c5a059" stroke-width="2.5" stroke-dasharray="6 5" />
-            <circle r="6" fill="#e0be79">
-              <animateMotion dur="2.6s" repeatCount="indefinite">
-                <mpath href="#autoPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-        `
-      },
-      endurance: {
-        category: "Dinamik Etap",
-        code: "07 / ENDURANCE",
-        title: "Endurance",
-        desc: "Uzun sürüşte dayanıklılık ve sistem sürekliliği sınanır.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <path id="endurPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#c5a059" stroke-width="2.5" stroke-dasharray="8 6" />
-            <circle r="6" fill="#e0be79">
-              <animateMotion dur="3.6s" repeatCount="indefinite">
-                <mpath href="#endurPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-        `
-      },
-      efficiency: {
-        category: "Dinamik Etap",
-        code: "08 / EFFICIENCY",
-        title: "Efficiency",
-        desc: "Enerji/yakıt tüketimi ile pist performansı arasındaki denge ölçülür.",
-        svg: `
-          <svg viewBox="0 0 520 190">
-            <path d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#dedad2" stroke-width="10" />
-            <path id="effPath" d="M 155 45 L 365 45 A 50 50 0 0 1 365 145 L 155 145 A 50 50 0 0 1 155 45 Z" fill="none" stroke="#c5a059" stroke-width="2" />
-            <circle r="6" fill="#e0be79">
-              <animateMotion dur="4s" repeatCount="indefinite">
-                <mpath href="#effPath" />
-              </animateMotion>
-            </circle>
-          </svg>
-        `
-      }
-    };
-
-    const items = document.querySelectorAll(".event-item");
-    const stageCategory = document.getElementById("stageCategory");
-    const stageCode = document.getElementById("stageCode");
-    const stageTitle = document.getElementById("stageTitle");
-    const stageDesc = document.getElementById("stageDesc");
-    const animBox = document.getElementById("animBox");
-
-    function selectEvent(key) {
-      const data = EVENTS[key];
-      if (!data) return;
-
-      items.forEach(item => {
-        const isActive = item.dataset.key === key;
-        item.classList.toggle("active", isActive);
-        const btn = item.querySelector(".event-trigger");
-        if (btn) btn.setAttribute("aria-expanded", String(isActive));
-      });
-
-      stageCategory.textContent = data.category;
-      stageCode.textContent = data.code;
-      stageTitle.textContent = data.title;
-      stageDesc.textContent = data.desc;
-      animBox.innerHTML = data.svg;
-    }
 
     items.forEach(item => {
       const trigger = item.querySelector(".event-trigger");
