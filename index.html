@@ -3,11 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pars Otomotiv Teknolojileri Topluluğu (SAÜ Pars Racing) — 2026 yılında Sakarya Üniversitesi bünyesinde kurulan Formula Student takımı.">
+  <meta name="description" content="2026 yılında Sakarya Üniversitesi bünyesinde kurulan SAÜ Pars Racing, kendi açık tekerlekli yarış aracını tasarlayıp üretmek için bir araya gelen Formula Student takımıdır.">
   <meta name="theme-color" content="#fbf9f5">
-  <title>Pars Otomotiv Teknolojileri Topluluğu · SAÜ Pars Racing</title>
+  <title>SAÜ Pars Racing | Formula Student</title>
   <link rel="icon" type="image/jpeg" href="logo.jpg.jpg">
   <link rel="apple-touch-icon" href="logo.jpg.jpg">
+  <link rel="canonical" href="https://www.parsracing.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SAÜ Pars Racing">
+  <meta property="og:title" content="SAÜ Pars Racing | Formula Student">
+  <meta property="og:description" content="2026 yılında Sakarya Üniversitesi bünyesinde kurulan SAÜ Pars Racing, kendi açık tekerlekli yarış aracını tasarlayıp üretmek için bir araya gelen Formula Student takımıdır.">
+  <meta property="og:url" content="https://www.parsracing.org/">
+  <meta property="og:image" content="https://www.parsracing.org/logo.jpg.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SAÜ Pars Racing",
+    "alternateName": "Pars Otomotiv Teknolojileri Topluluğu",
+    "url": "https://www.parsracing.org/",
+    "logo": "https://www.parsracing.org/logo.jpg.jpg",
+    "sameAs": [
+      "https://www.instagram.com/pars.racing/",
+      "https://www.linkedin.com/company/145629948/"
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SAÜ Pars Racing",
+    "url": "https://www.parsracing.org/"
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -44,7 +73,6 @@
       transition: background 0.35s ease, color 0.35s ease;
     }
 
-    /* FX MODE -> DARK PALETTE + FASTER FONT + CRISP MOTION */
     body.night-fx {
       --milk: #0c0d10;
       --milk-deep: #13151a;
@@ -119,7 +147,6 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(197, 160, 89, 0.16);
     }
 
-    /* FX FORMULA CAR SWARM CURTAIN OVERLAY */
     .fx-cars-curtain {
       position: fixed;
       inset: 0;
@@ -184,7 +211,6 @@
       margin: 0 auto;
     }
 
-    /* REVEAL ANIMATIONS */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -198,7 +224,6 @@
     .reveal-delay-2 { transition-delay: 0.16s; }
     .reveal-delay-3 { transition-delay: 0.24s; }
 
-    /* HEADER */
     .site-header {
       position: sticky;
       top: 0;
@@ -282,7 +307,6 @@
     }
     .language:hover { opacity: 0.65; }
 
-    /* TOP RIGHT PIXEL FORMULA CAR SWITCH */
     .pixel-car-switch {
       display: inline-flex;
       align-items: center;
@@ -357,7 +381,6 @@
       margin: 6px 0;
     }
 
-    /* FIXED BOTTOM PIXEL FORMULA CAR BAR */
     .fixed-pixel-bar {
       position: fixed;
       left: 0;
@@ -413,7 +436,6 @@
       image-rendering: pixelated;
     }
 
-    /* PAGE SYSTEM */
     .page-view { display: none; }
     .page-view.active { display: block; animation: pageFade 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes pageFade {
@@ -421,7 +443,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* HERO */
     .hero {
       padding: 72px 0 64px;
       text-align: center;
@@ -482,7 +503,6 @@
       z-index: 1;
     }
 
-    /* TILTED NEWS-STYLE MARQUEE STRIP — FULL BLEED WITHOUT SIDE CUTOFF */
     .tilted-ticker-clip {
       position: relative;
       z-index: 6;
@@ -552,7 +572,6 @@
       100% { transform: translate3d(-50%, 0, 0); }
     }
 
-    /* SECTIONS */
     .section { padding: 100px 0; }
     .milk-deep {
       background: var(--milk-deep);
@@ -615,7 +634,6 @@
     }
     .link-underline:hover { transform: translateX(4px); color: var(--gold); }
 
-    /* HOME VISUAL + TEXT + MORE BUTTON BLOCKS */
     .home-feature-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -636,7 +654,6 @@
       margin-top: 8px;
     }
 
-    /* GRIDS */
     .two-col {
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
@@ -662,7 +679,6 @@
     }
     .fs-box p:last-child { margin-bottom: 0; }
 
-    /* DISCIPLINES INDEX INSIDE ABOUT */
     .subsystems-box {
       padding: 96px 0;
       background: var(--milk);
@@ -704,7 +720,6 @@
       margin: 0;
     }
 
-    /* FORMULA STUDENT ETAPLAR */
     .fs-section {
       padding: 96px 0;
       background: var(--milk);
@@ -899,7 +914,6 @@
       line-height: 1.68;
       color: var(--muted);
     }
-    /* MOBİL İÇİN AÇILAN KARTIN İÇİNDE GÖRÜNEN ANİMASYON */
     .event-inline-anim {
       display: none;
       margin-top: 14px;
@@ -933,7 +947,6 @@
       animation: dashMove 2.2s linear infinite;
     }
 
-    /* TEAM MEMBERS IN ABOUT (3-COLUMN PORTRAIT CARDS) */
     .team-section {
       padding: 96px 0;
       background: var(--milk-deep);
@@ -1029,7 +1042,6 @@
       line-height: 1.45;
     }
 
-    /* SPONSOR LIST SECTION */
     .sponsors-list-section {
       padding: 88px 0 104px;
       background: var(--milk-deep);
@@ -1105,7 +1117,6 @@
       border-bottom: 1px solid var(--gold);
     }
 
-    /* FORM */
     form {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1156,7 +1167,6 @@
       border-color: var(--gold);
     }
 
-    /* FOOTER */
     footer {
       border-top: 1px solid var(--line);
       background: var(--milk);
@@ -1191,7 +1201,7 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
     }
-    .socials a, .socials button {
+    .socials a {
       background: none;
       border: 0;
       padding: 0;
@@ -1202,9 +1212,8 @@
       cursor: pointer;
       transition: opacity 0.2s;
     }
-    .socials a:hover, .socials button:hover { opacity: 0.55; }
+    .socials a:hover { opacity: 0.55; }
 
-    /* RESPONSIVE */
     @media (max-width: 1060px) {
       .nav { gap: 18px; }
       .members-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1217,7 +1226,6 @@
         gap: 32px;
       }
       .fs-left { position: static; }
-      /* Mobilde üstteki büyük kartı gizle, animasyonu tıklanan etabın içinde göster */
       .stage-card { display: none; }
       .event-inline-anim { display: grid; place-items: center; }
       .event-body { padding: 0 14px 20px 14px; }
@@ -1256,7 +1264,6 @@
 </head>
 <body>
 
-  <!-- FX AÇILDIĞINDA EKRANI KAPLAYAN SİYAH FORMULA STUDENT ARAÇLARI PERDESİ -->
   <div class="fx-cars-curtain" id="fxCarsCurtain" aria-hidden="true">
     <div class="fx-car-lane"><span class="fx-car-wake"></span><svg class="fx-car-sprite" viewBox="0 0 22 9" shape-rendering="crispEdges"><rect x="0" y="1" width="3" height="6" fill="#090a0c"/><rect x="0" y="1" width="3" height="1" fill="#c5a059"/><rect x="3" y="3" width="11" height="3" fill="#090a0c"/><rect x="14" y="4" width="6" height="2" fill="#090a0c"/><rect x="20" y="4" width="2" height="1" fill="#c5a059"/><rect x="7" y="3" width="5" height="1" fill="#c5a059"/><rect x="9" y="1" width="3" height="2" fill="#c5a059"/><rect x="4" y="6" width="4" height="3" fill="#050507"/><rect x="15" y="6" width="4" height="3" fill="#050507"/></svg></div>
     <div class="fx-car-lane"><span class="fx-car-wake"></span><svg class="fx-car-sprite" viewBox="0 0 22 9" shape-rendering="crispEdges"><rect x="0" y="1" width="3" height="6" fill="#090a0c"/><rect x="0" y="1" width="3" height="1" fill="#c5a059"/><rect x="3" y="3" width="11" height="3" fill="#090a0c"/><rect x="14" y="4" width="6" height="2" fill="#090a0c"/><rect x="20" y="4" width="2" height="1" fill="#c5a059"/><rect x="7" y="3" width="5" height="1" fill="#c5a059"/><rect x="9" y="1" width="3" height="2" fill="#c5a059"/><rect x="4" y="6" width="4" height="3" fill="#050507"/><rect x="15" y="6" width="4" height="3" fill="#050507"/></svg></div>
@@ -1305,7 +1312,6 @@
   </div>
 
   <main id="top">
-    <!-- SAYFA 1: ANA SAYFA -->
     <div class="page-view active" id="page-home">
       <section class="hero">
         <div class="wrap">
@@ -1385,7 +1391,6 @@
       </section>
     </div>
 
-    <!-- SAYFA 2: HAKKIMIZDA -->
     <div class="page-view" id="page-about">
       <section class="section">
         <div class="wrap two-col">
@@ -1400,7 +1405,6 @@
         </div>
       </section>
 
-      <!-- MÜHENDİSLİK BİRİMLERİ (7 DEPARTMAN) -->
       <section class="subsystems-box" id="engineering-subsystems">
         <div class="wrap">
           <p class="eyebrow reveal" data-tr="Mühendislik Birimleri" data-en="Engineering Divisions">Mühendislik Birimleri</p>
@@ -1446,7 +1450,6 @@
         </div>
       </section>
 
-      <!-- FORMULA STUDENT VISIONU -->
       <section class="charcoal-band">
         <div class="wrap two-col">
           <div class="fs-box reveal">
@@ -1462,7 +1465,6 @@
         </div>
       </section>
 
-      <!-- BİR YARIŞTAN DAHA FAZLASI — FORMULA STUDENT ETAPLARI -->
       <section class="fs-section" id="formula-student-events">
         <div class="wrap fs-grid">
           <div class="fs-left reveal">
@@ -1611,7 +1613,6 @@
         </div>
       </section>
 
-      <!-- TEAM MEMBERS (HER DEPARTMANDA 3 KİŞİ) -->
       <section class="team-section" id="team-members">
         <div class="wrap">
           <div class="team-header-grid reveal">
@@ -1622,7 +1623,6 @@
             <p class="lead" style="margin:0;" data-tr="Pars Otomotiv Teknolojileri Topluluğu birimlere ayrılan kadro yapısı; isimler tanıtım videosundan sonra açıklanacaktır." data-en="Pars Automotive Technologies Society unit lineup; names will be announced after the reveal video.">Pars Otomotiv Teknolojileri Topluluğu birimlere ayrılan kadro yapısı; isimler tanıtım videosundan sonra açıklanacaktır.</p>
           </div>
 
-          <!-- VEHICLE DYNAMICS (3) -->
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Vehicle Dynamics</h3>
@@ -1635,7 +1635,6 @@
             </div>
           </div>
 
-          <!-- AERODYNAMICS (3) -->
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Aerodynamics</h3>
@@ -1648,7 +1647,6 @@
             </div>
           </div>
 
-          <!-- CHASSIS & ERGONOMICS (3) -->
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Chassis &amp; Ergonomics</h3>
@@ -1661,7 +1659,6 @@
             </div>
           </div>
 
-          <!-- POWERTRAIN (3) -->
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Powertrain</h3>
@@ -1674,7 +1671,6 @@
             </div>
           </div>
 
-          <!-- ELECTRONICS & DATA (3) -->
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title">Electronics &amp; Data</h3>
@@ -1687,7 +1683,6 @@
             </div>
           </div>
 
-          <!-- SPONSORSHIP & SOCIAL MEDIA (3) -->
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title" data-tr="Sponsorluk & Sosyal Medya" data-en="Sponsorship & Social Media">Sponsorluk &amp; Sosyal Medya</h3>
@@ -1700,7 +1695,6 @@
             </div>
           </div>
 
-          <!-- STATIC EVENTS (3) -->
           <div class="unit-group reveal">
             <div class="unit-group-head">
               <h3 class="unit-group-title" data-tr="Statik Etaplar" data-en="Static Events">Statik Etaplar</h3>
@@ -1716,7 +1710,6 @@
       </section>
     </div>
 
-    <!-- SAYFA 3: ARAMIZA KATIL -->
     <div class="page-view" id="page-join">
       <section class="section">
         <div class="wrap two-col">
@@ -1733,7 +1726,6 @@
       </section>
     </div>
 
-    <!-- SAYFA 4: SPONSORLUK -->
     <div class="page-view" id="page-sponsorship">
       <section class="section">
         <div class="wrap two-col">
@@ -1788,13 +1780,12 @@
       <a class="footer-mail" href="mailto:pars@parsracing.org">pars@parsracing.org</a>
       <div class="socials">
         <a href="https://www.instagram.com/pars.racing/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <button type="button" id="linkedinBtn" data-tr="LinkedIn (Yakında)" data-en="LinkedIn (Soon)">LinkedIn (Yakında)</button>
+        <a href="https://www.linkedin.com/company/145629948/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
       <div class="footer-meta">© <span id="year"></span> Pars Otomotiv Teknolojileri Topluluğu</div>
     </div>
   </footer>
 
-  <!-- EKRANLA BİRLİKTE AŞAĞI GELEN SABİT ALT PİKSEL FORMULA STUDENT ARACI -->
   <div class="fixed-pixel-bar" aria-hidden="true">
     <div class="wrap">
       <div class="pixel-track-bar">
@@ -2134,12 +2125,6 @@
     menuButton.addEventListener('click', () => {
       const open = nav.classList.toggle('open');
       menuButton.setAttribute('aria-expanded', String(open));
-    });
-
-    document.getElementById('linkedinBtn').addEventListener('click', () => {
-      alert(language === 'tr'
-        ? 'Pars Otomotiv Teknolojileri Topluluğu LinkedIn hesabı yakında aktif olacak.'
-        : 'Pars Automotive Technologies Society LinkedIn page will be live soon.');
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
