@@ -1059,6 +1059,32 @@
       font-style: italic;
       color: var(--gold);
     }
+
+    /* Üstte Tek Büyük Main Sponsor Slot */
+    .main-sponsor-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .main-sponsor-slot {
+      width: 100%;
+      max-width: 740px;
+      height: 152px;
+      border: 1.5px dashed rgba(197, 160, 89, 0.72);
+      border-radius: var(--radius);
+      background: var(--gold-soft);
+      display: grid;
+      place-items: center;
+    }
+    .main-sponsor-label {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
     .sponsors-overlay-wrap {
       position: relative;
     }
@@ -1066,10 +1092,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px;
-      filter: blur(1.2px);
-      opacity: 0.55;
-      pointer-events: none;
-      user-select: none;
+      position: relative;
     }
     .sponsor-slot-box {
       height: 138px;
@@ -1083,7 +1106,39 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--muted);
+      filter: blur(1.2px);
+      opacity: 0.55;
+      pointer-events: none;
+      user-select: none;
     }
+
+    /* İlk Slot: harnessPRO Altın Kart (Blursuz, Tıklanabilir Logo) */
+    .sponsor-slot-box.sponsor-active-gold {
+      filter: none !important;
+      backdrop-filter: none !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+      user-select: auto !important;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #c5a059 0%, #f0dda9 50%, #b38d43 100%);
+      padding: 18px 22px;
+      position: relative;
+      z-index: 4;
+      box-shadow: 0 10px 24px rgba(197, 160, 89, 0.26);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .sponsor-slot-box.sponsor-active-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(197, 160, 89, 0.42);
+    }
+    .sponsor-slot-box.sponsor-active-gold img {
+      max-width: 86%;
+      max-height: 72%;
+      object-fit: contain;
+      display: block;
+    }
+
     .sponsors-overlay-banner {
       position: absolute;
       inset: 0;
@@ -1091,6 +1146,7 @@
       place-items: center;
       padding: 20px;
       z-index: 2;
+      pointer-events: none;
     }
     .sponsors-overlay-card {
       max-width: 680px;
@@ -1102,6 +1158,7 @@
       padding: 32px 30px;
       text-align: center;
       box-shadow: 0 18px 40px rgba(20, 21, 23, 0.08);
+      pointer-events: auto;
     }
     .gold-whisper {
       font-family: "Cormorant Garamond", serif;
@@ -1109,12 +1166,6 @@
       line-height: 1.38;
       color: var(--charcoal);
       margin: 0;
-    }
-    .gold-letters {
-      font-style: italic;
-      font-weight: 600;
-      color: var(--gold);
-      border-bottom: 1px solid var(--gold);
     }
 
     form {
@@ -1653,9 +1704,9 @@
               <span class="unit-group-count" data-tr="03 ÜYE" data-en="03 MEMBERS">03 ÜYE</span>
             </div>
             <div class="members-grid">
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div></div>
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div></div>
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis &amp; Ergonomics</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis & Ergonomics</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis & Ergonomics</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Chassis & Ergonomics" data-en="Title · Chassis & Ergonomics">Ünvan · Chassis & Ergonomics</div></div>
             </div>
           </div>
 
@@ -1677,9 +1728,9 @@
               <span class="unit-group-count" data-tr="03 ÜYE" data-en="03 MEMBERS">03 ÜYE</span>
             </div>
             <div class="members-grid">
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div></div>
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div></div>
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics &amp; Data</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics & Data</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics & Data</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Electronics & Data" data-en="Title · Electronics & Data">Ünvan · Electronics & Data</div></div>
             </div>
           </div>
 
@@ -1689,9 +1740,9 @@
               <span class="unit-group-count" data-tr="03 ÜYE" data-en="03 MEMBERS">03 ÜYE</span>
             </div>
             <div class="members-grid">
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Sponsorluk & Sosyal Medya" data-en="Title · Sponsorship & Social Media">Ünvan · Sponsorluk &amp; Sosyal Medya</div></div>
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Sponsorluk & Sosyal Medya" data-en="Title · Sponsorship & Social Media">Ünvan · Sponsorluk &amp; Sosyal Medya</div></div>
-              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Sponsorluk & Sosyal Medya" data-en="Title · Sponsorship & Social Media">Ünvan · Sponsorluk &amp; Sosyal Medya</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Sponsorluk & Sosyal Medya" data-en="Title · Sponsorship & Social Media">Ünvan · Sponsorluk & Sosyal Medya</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Sponsorluk & Sosyal Medya" data-en="Title · Sponsorship & Social Media">Ünvan · Sponsorluk & Sosyal Medya</div></div>
+              <div class="member-card"><div class="member-photo-box"></div><div class="member-name" data-placeholder="Tanıtım videosundan sonra"></div><div class="member-role" data-tr="Ünvan · Sponsorluk & Sosyal Medya" data-en="Title · Sponsorship & Social Media">Ünvan · Sponsorluk & Sosyal Medya</div></div>
             </div>
           </div>
 
@@ -1751,21 +1802,34 @@
           <p class="eyebrow reveal" data-tr="2026 Sezonu" data-en="2026 Season">2026 Sezonu</p>
           <h2 class="sponsors-big-heading reveal reveal-delay-1" data-tr="Sponsorlar <em>Listesi.</em>" data-en="Sponsors <em>List.</em>">Sponsorlar <em>Listesi.</em></h2>
 
+          <!-- Üstte Tek Büyük Main Sponsor Slot -->
+          <div class="main-sponsor-wrapper reveal reveal-delay-1">
+            <div class="main-sponsor-slot">
+              <span class="main-sponsor-label" data-tr="MAIN SPONSOR · 2026" data-en="MAIN SPONSOR · 2026">MAIN SPONSOR · 2026</span>
+            </div>
+          </div>
+
           <div class="sponsors-overlay-wrap reveal reveal-delay-2">
-            <div class="sponsor-cards-grid" aria-hidden="true">
-              <div class="sponsor-slot-box">SLOT 01</div>
-              <div class="sponsor-slot-box">SLOT 02</div>
-              <div class="sponsor-slot-box">SLOT 03</div>
-              <div class="sponsor-slot-box">SLOT 04</div>
-              <div class="sponsor-slot-box">SLOT 05</div>
-              <div class="sponsor-slot-box">SLOT 06</div>
-              <div class="sponsor-slot-box">SLOT 07</div>
-              <div class="sponsor-slot-box">SLOT 08</div>
+            <div class="sponsor-cards-grid">
+              <a href="https://harnesspro.es/en/"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="sponsor-slot-box sponsor-active-gold"
+                 aria-label="harnessPRO">
+                <img src="harnessPRO-logo-light-background.png" alt="harnessPRO">
+              </a>
+              <div class="sponsor-slot-box" aria-hidden="true">SLOT 02</div>
+              <div class="sponsor-slot-box" aria-hidden="true">SLOT 03</div>
+              <div class="sponsor-slot-box" aria-hidden="true">SLOT 04</div>
+              <div class="sponsor-slot-box" aria-hidden="true">SLOT 05</div>
+              <div class="sponsor-slot-box" aria-hidden="true">SLOT 06</div>
+              <div class="sponsor-slot-box" aria-hidden="true">SLOT 07</div>
+              <div class="sponsor-slot-box" aria-hidden="true">SLOT 08</div>
             </div>
 
             <div class="sponsors-overlay-banner">
               <div class="sponsors-overlay-card">
-                <p class="gold-whisper" data-tr="hmmm. şu anlık burası boş — buraya adını <span class='gold-letters'>altın harflerle</span> yazdıran ilk kişi siz olmak ister miydiniz?" data-en="hmmm. this space is empty for now — would you like to be the first to have your name written here in <span class='gold-letters'>gold letters</span>?">hmmm. şu anlık burası boş — buraya adını <span class="gold-letters">altın harflerle</span> yazdıran ilk kişi siz olmak ister miydiniz?</p>
+                <p class="gold-whisper" data-tr="İlk teknik ortağımızla yola çıktık; ancak yolumuz uzun. Aracı tasarlayıp üretmemize destek olacak sıradaki partnerimiz siz olun." data-en="We've set off with our first technical partner, yet there's a long road ahead. Be the next partner to help us design and build the car.">İlk teknik ortağımızla yola çıktık; ancak yolumuz uzun. Aracı tasarlayıp üretmemize destek olacak sıradaki partnerimiz siz olun.</p>
               </div>
             </div>
           </div>
