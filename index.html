@@ -1060,31 +1060,34 @@
       color: var(--gold);
     }
 
-    /* Üstte Tek Büyük Main Sponsor Slot */
-    .main-sponsor-wrapper {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 36px;
-    }
-    .main-sponsor-slot {
-      width: 100%;
-      max-width: 740px;
-      height: 152px;
-      border: 1.5px dashed rgba(197, 160, 89, 0.72);
-      border-radius: var(--radius);
-      background: var(--gold-soft);
-      display: grid;
-      place-items: center;
-    }
-    .main-sponsor-label {
-      font-family: "Space Grotesk", sans-serif;
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-    }
+   /* Main Sponsor kartı - Glassmorphism / Blur */
+.main-sponsor-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(212, 175, 55, 0.28); /* hafif şampanya altını */
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
 
+/* Kartın arkasındaki yumuşak blur glow (isteğe bağlı) */
+.main-sponsor-card::before {
+  content: "";
+  position: absolute;
+  inset: -35%;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.14), transparent 55%),
+              radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.16), transparent 50%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.main-sponsor-card > * {
+  position: relative;
+  z-index: 1;
+}
     .sponsors-overlay-wrap {
       position: relative;
     }
