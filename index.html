@@ -53,6 +53,8 @@
       --gold: #c5a059;
       --gold-bright: #e3c17c;
       --gold-soft: rgba(197, 160, 89, 0.24);
+      --xmas-red: #c62828;
+      --xmas-red-dark: #8e1616;
       --radius: 16px;
       --radius-sm: 12px;
       --max: 1320px;
@@ -145,6 +147,73 @@
 
     body.night-fx .tilted-ticker-strip {
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(197, 160, 89, 0.16);
+    }
+
+    /* ================= KAR YAĞIŞI KATMANI ================= */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
+      animation: snowFall linear infinite;
+      will-change: transform;
+    }
+    body:not(.night-fx) .snowflake {
+      background: rgba(220, 232, 245, 0.95);
+      box-shadow: 0 0 4px rgba(20, 21, 23, 0.14);
+    }
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -16px, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(var(--drift, 18px), 50vh, 0) rotate(180deg);
+      }
+      100% {
+        transform: translate3d(calc(var(--drift, 18px) * -0.5), 106vh, 0) rotate(360deg);
+      }
+    }
+
+    /* ================= NOEL BABA ŞAPKALARI ================= */
+    .santa-hat {
+      position: pointer-events-none;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+    }
+    .brand-santa-hat {
+      position: absolute;
+      top: -14px;
+      right: -8px;
+      width: 34px;
+      height: 26px;
+      transform: rotate(18deg);
+      z-index: 3;
+      pointer-events: none;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    }
+    .sponsor-santa-hat {
+      position: absolute;
+      top: -17px;
+      right: 10px;
+      width: 48px;
+      height: 36px;
+      transform: rotate(14deg);
+      z-index: 8;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+      transition: transform 0.25s ease;
+    }
+    .sponsor-slot-box:hover .sponsor-santa-hat {
+      transform: rotate(22deg) translateY(-2px);
     }
 
     .fx-cars-curtain {
@@ -252,6 +321,7 @@
       cursor: pointer;
     }
     .brand-logo-wrap {
+      position: relative;
       width: 52px;
       height: 52px;
       border-radius: 12px;
@@ -710,7 +780,7 @@
     .member-name:empty::before { content: attr(data-placeholder); color: var(--muted); font-style: italic; font-weight: 400; }
     .member-role { margin-top: 2px; font-size: 12.5px; font-weight: 400; color: var(--muted); line-height: 1.45; }
 
-    /* ================= SPONSORS SECTION (UPDATED) ================= */
+    /* ================= SPONSORS SECTION ================= */
     .sponsors-list-section {
       padding: 88px 0 104px;
       background: var(--milk-deep);
@@ -823,7 +893,6 @@
       display: block;
     }
 
-    /* Alt satırın üzerine oturan CTA kutusu */
     .sponsors-overlay-banner {
       position: absolute;
       left: 0;
@@ -941,9 +1010,15 @@
       .footer-inner { flex-direction: column; align-items: flex-start; }
       .sponsors-overlay-banner { position: static; height: auto; margin-top: 20px; padding: 0; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .snow-layer { display: none; }
+    }
   </style>
 </head>
 <body class="night-fx">
+
+  <!-- Kar Yağışı Katmanı -->
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
 
   <div class="fx-cars-curtain" id="fxCarsCurtain" aria-hidden="true">
     <div class="fx-car-lane"><span class="fx-car-wake"></span><svg class="fx-car-sprite" viewBox="0 0 22 9" shape-rendering="crispEdges"><rect x="0" y="1" width="3" height="6" fill="#090a0c"/><rect x="0" y="1" width="3" height="1" fill="#c5a059"/><rect x="3" y="3" width="11" height="3" fill="#090a0c"/><rect x="14" y="4" width="6" height="2" fill="#090a0c"/><rect x="20" y="4" width="2" height="1" fill="#c5a059"/><rect x="7" y="3" width="5" height="1" fill="#c5a059"/><rect x="9" y="1" width="3" height="2" fill="#c5a059"/><rect x="4" y="6" width="4" height="3" fill="#050507"/><rect x="15" y="6" width="4" height="3" fill="#050507"/></svg></div>
@@ -958,6 +1033,13 @@
     <header class="wrap">
       <a class="brand" onclick="openPage('home')">
         <span class="brand-logo-wrap">
+          <!-- Logo üstü Noel Baba Şapkası -->
+          <svg class="brand-santa-hat" viewBox="0 0 64 48" aria-hidden="true">
+            <path d="M10 35 C14 14, 34 6, 53 16 L46 35 Z" fill="#c62828"/>
+            <path d="M35 10 C45 9, 54 14, 59 24" fill="none" stroke="#8e1616" stroke-width="3" stroke-linecap="round"/>
+            <rect x="7" y="31" width="48" height="10" rx="5" fill="#fbf9f5" stroke="#dedad2" stroke-width="1.5"/>
+            <circle cx="57" cy="25" r="6" fill="#fbf9f5" stroke="#dedad2" stroke-width="1.5"/>
+          </svg>
           <img src="logo.jpg.jpg" alt="Pars Otomotiv Teknolojileri Topluluğu Logosu">
         </span>
         <span>Pars Racing</span>
@@ -998,7 +1080,7 @@
     <div class="page-view active" id="page-home">
       <section class="hero">
         <div class="wrap">
-          <div class="hero-kicker reveal" data-tr="Pars Otomotiv Teknolojileri Topluluğu · SAÜ · Kuruluş 2026" data-en="Pars Automotive Technologies Society · SAÜ · Founded 2026">Pars Otomotiv Teknolojileri Topluluğu · SAÜ · Kuruluş 2026</div>
+          <div class="hero-kicker reveal" data-tr="Pars Otomotiv Teknolojileri Topluluğu · SAÜ · Kuruluş 2026 · Mutlu Yıllar 2027" data-en="Pars Automotive Technologies Society · SAÜ · Founded 2026 · Happy New Year 2027">Pars Otomotiv Teknolojileri Topluluğu · SAÜ · Kuruluş 2026 · Mutlu Yıllar 2027</div>
           <h1 class="reveal reveal-delay-1" data-tr="Engineered <em>from</em><br>Scratch." data-en="Engineered <em>from</em><br>Scratch.">Engineered <em>from</em><br>Scratch.</h1>
           <p class="hero-sub reveal reveal-delay-2" data-tr="2026 yılında Sakarya Üniversitesi bünyesinde kurulan Pars Otomotiv Teknolojileri Topluluğu (SAÜ Pars Racing), kendi açık tekerlekli Formula Student yarış aracını tasarlayıp üretmek için bir araya gelen takımdır." data-en="Founded in 2026 at Sakarya University, Pars Automotive Technologies Society (SAÜ Pars Racing) is a Formula Student team bringing students together to design and build a single-seater race car.">2026 yılında Sakarya Üniversitesi bünyesinde kurulan Pars Otomotiv Teknolojileri Topluluğu (SAÜ Pars Racing), kendi açık tekerlekli Formula Student yarış aracını tasarlayıp üretmek için bir araya gelen takımdır.</p>
         </div>
@@ -1012,11 +1094,11 @@
             <div class="tilted-ticker-strip">
               <div class="ticker-track">
                 <div class="ticker-group">
+                  <span class="ticker-item"><span class="g">HAPPY 2027</span> — PARS RACING</span>
+                  <span class="ticker-diamond">❄</span>
                   <span class="ticker-item"><span class="g">SPONSORS</span> — LOADING <span class="hourglass-spin">⏳</span></span>
                   <span class="ticker-diamond">◆</span>
                   <span class="ticker-item"><span class="g">TECHNICAL DRAWINGS</span> — LOADING <span class="hourglass-spin">⏳</span></span>
-                  <span class="ticker-diamond">◆</span>
-                  <span class="ticker-item"><span class="g">SPONSORS</span> — LOADING <span class="hourglass-spin">⏳</span></span>
                   <span class="ticker-diamond">◆</span>
                   <span class="ticker-item"><span class="g">MANUFACTURE</span> — LOADING <span class="hourglass-spin">⏳</span></span>
                   <span class="ticker-diamond">◆</span>
@@ -1024,11 +1106,11 @@
                   <span class="ticker-diamond">◆</span>
                 </div>
                 <div class="ticker-group" aria-hidden="true">
+                  <span class="ticker-item"><span class="g">HAPPY 2027</span> — PARS RACING</span>
+                  <span class="ticker-diamond">❄</span>
                   <span class="ticker-item"><span class="g">SPONSORS</span> — LOADING <span class="hourglass-spin">⏳</span></span>
                   <span class="ticker-diamond">◆</span>
                   <span class="ticker-item"><span class="g">TECHNICAL DRAWINGS</span> — LOADING <span class="hourglass-spin">⏳</span></span>
-                  <span class="ticker-diamond">◆</span>
-                  <span class="ticker-item"><span class="g">SPONSORS</span> — LOADING <span class="hourglass-spin">⏳</span></span>
                   <span class="ticker-diamond">◆</span>
                   <span class="ticker-item"><span class="g">MANUFACTURE</span> — LOADING <span class="hourglass-spin">⏳</span></span>
                   <span class="ticker-diamond">◆</span>
@@ -1442,12 +1524,18 @@
 
           <div class="sponsors-overlay-wrap reveal reveal-delay-2">
             <div class="sponsor-cards-grid">
-              <!-- 1. Satır: Aktif Sponsorlar -->
+              <!-- 1. Satır: Aktif Sponsorlar (Noel Baba Şapkalı) -->
               <a href="https://harnesspro.es/en/"
                  target="_blank"
                  rel="noopener noreferrer"
                  class="sponsor-slot-box sponsor-active-gold"
                  aria-label="harnessPRO">
+                <svg class="sponsor-santa-hat" viewBox="0 0 64 48" aria-hidden="true">
+                  <path d="M10 35 C14 14, 34 6, 53 16 L46 35 Z" fill="#c62828"/>
+                  <path d="M35 10 C45 9, 54 14, 59 24" fill="none" stroke="#8e1616" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="7" y="31" width="48" height="10" rx="5" fill="#fbf9f5" stroke="#dedad2" stroke-width="1.5"/>
+                  <circle cx="57" cy="25" r="6" fill="#fbf9f5" stroke="#dedad2" stroke-width="1.5"/>
+                </svg>
                 <img src="harnessPRO-logo-light-background.png" alt="harnessPRO">
               </a>
 
@@ -1456,6 +1544,12 @@
                  rel="noopener noreferrer"
                  class="sponsor-slot-box sponsor-active-light"
                  aria-label="SOLIDWORKS">
+                <svg class="sponsor-santa-hat" viewBox="0 0 64 48" aria-hidden="true">
+                  <path d="M10 35 C14 14, 34 6, 53 16 L46 35 Z" fill="#c62828"/>
+                  <path d="M35 10 C45 9, 54 14, 59 24" fill="none" stroke="#8e1616" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="7" y="31" width="48" height="10" rx="5" fill="#fbf9f5" stroke="#dedad2" stroke-width="1.5"/>
+                  <circle cx="57" cy="25" r="6" fill="#fbf9f5" stroke="#dedad2" stroke-width="1.5"/>
+                </svg>
                 <img src="Primary Logo -  Horizontal Red on Transparent.png" alt="SOLIDWORKS">
               </a>
 
@@ -1475,7 +1569,6 @@
               <div class="sponsor-slot-box" aria-hidden="true">SLOT 12</div>
             </div>
 
-            <!-- Alt satırın üzerine taşınan çağrı kutusu -->
             <div class="sponsors-overlay-banner">
               <div class="sponsors-overlay-card">
                 <p class="gold-whisper"
@@ -1527,6 +1620,32 @@
   </div>
 
   <script>
+    // Kar taneciklerini oluştur
+    (function initSnow() {
+      const layer = document.getElementById('snowLayer');
+      if (!layer) return;
+      const count = window.innerWidth < 768 ? 28 : 52;
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'snowflake';
+        const size = (Math.random() * 4.5 + 2.2).toFixed(1);
+        const left = (Math.random() * 100).toFixed(2);
+        const duration = (Math.random() * 9 + 8).toFixed(2);
+        const delay = (Math.random() * -16).toFixed(2);
+        const drift = ((Math.random() - 0.5) * 64).toFixed(1) + 'px';
+        const opacity = (Math.random() * 0.55 + 0.3).toFixed(2);
+
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.opacity = opacity;
+        flake.style.setProperty('--drift', drift);
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+        layer.appendChild(flake);
+      }
+    })();
+
     const EVENTS = {
       design: {
         category: { tr: "Statik Etap", en: "Static Event" },
